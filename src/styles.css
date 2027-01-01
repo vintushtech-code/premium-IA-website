@@ -3728,6 +3728,15 @@ body {
   }
 }
 
+.vt-logo-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 2px 10px rgba(9, 40, 41, 0.16);
+}
+
 /* =========================================================
    SECTION 2C: PREMIUM INLINE ABOUT (Scroll-Converge Monolith)
    ========================================================= */
@@ -3760,91 +3769,54 @@ body {
   display: grid;
   grid-template-columns: 0.96fr 1px 1.04fr;
   align-items: stretch;
-  border-radius: 28px;
+  border-radius: 26px;
   overflow: hidden;
-  border: 1px solid rgba(206, 196, 181, 0.75);
-  box-shadow: 0 34px 90px rgba(9, 40, 41, 0.11);
-  background: transparent;
+  border: 1px solid rgba(206, 196, 181, 0.7);
+  box-shadow: 0 26px 70px rgba(9, 40, 41, 0.08);
+  background: var(--ivory);
 }
 
-/* LEFT HALF: Full-Bleed Architectural Media */
+/* LEFT HALF: Clean Photo + Dedicated Footer Bar (Zero Text Overlapping Image!) */
 .about-converge-media {
-  position: relative;
-  min-height: 520px;
-  overflow: hidden;
-  background: var(--forest-deep);
+  display: flex;
+  flex-direction: column;
+  background: var(--ivory);
   will-change: transform, opacity;
 }
 
-.about-converge-media img {
+.about-photo-box {
+  position: relative;
+  flex: 1;
+  min-height: 440px;
+  overflow: hidden;
+  background: var(--stone);
+}
+
+.about-photo-box img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.about-media-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(9, 40, 41, 0.24) 0%,
-    rgba(9, 40, 41, 0.04) 40%,
-    rgba(9, 40, 41, 0.76) 100%
-  );
+.about-unified-card:hover .about-photo-box img {
+  transform: scale(1.045);
 }
 
-.about-media-top-badge {
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(9, 40, 41, 0.68);
-  backdrop-filter: blur(10px);
-  color: #E8C089;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.about-media-caption {
-  position: absolute;
-  left: 26px;
-  right: 26px;
-  bottom: 24px;
+.about-media-footer {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  color: var(--ivory);
-}
-
-.about-media-caption strong {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 22px;
-  font-weight: 500;
-  margin-bottom: 4px;
-}
-
-.about-media-caption span {
+  align-items: center;
+  gap: 12px;
+  padding: 15px 24px;
   font-size: 10.5px;
-  color: rgba(247, 245, 240, 0.78);
   letter-spacing: 0.08em;
-}
-
-.about-media-caption em {
-  font-style: normal;
-  font-size: 10.5px;
-  color: #E8C089;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--border);
+  background: var(--ivory);
 }
 
 /* Center Vertical Seam Line */
@@ -3855,10 +3827,10 @@ body {
   z-index: 3;
 }
 
-/* RIGHT HALF: Editorial White Content Panel */
+/* RIGHT HALF: Unified Ivory Editorial Content Panel */
 .about-converge-copy {
-  background: var(--paper);
-  padding: 52px 54px;
+  background: var(--ivory);
+  padding: 50px 52px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -3896,11 +3868,17 @@ body {
 }
 
 .about-pledge-band {
-  background: var(--ivory);
+  background: rgba(255, 255, 255, 0.55);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 20px 22px;
   margin-bottom: 28px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.about-unified-card:hover .about-pledge-band {
+  border-color: var(--forest);
+  background: rgba(255, 255, 255, 0.85);
 }
 
 .about-pledge-head {
@@ -3954,7 +3932,7 @@ body {
 }
 
 /* =========================================================
-   SECTION 4C: TEAM SECTION (Tilted Cards + Looping SVG Line)
+   SECTION 4C: TEAM SECTION (Clean Person Cards + Scroll-Drawn Curve)
    ========================================================= */
 .team-section {
   position: relative;
@@ -3975,7 +3953,7 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   gap: 24px;
-  margin-bottom: 58px;
+  margin-bottom: 62px;
   flex-wrap: wrap;
 }
 
@@ -4021,17 +3999,17 @@ body {
 .team-stage {
   position: relative;
   width: 100%;
-  padding: 28px 36px 24px;
+  padding: 20px 36px 28px;
 }
 
 .team-curve-svg {
   position: absolute;
   left: 0;
   right: 0;
-  top: 50%;
+  top: 46%;
   width: 100%;
   height: 390px;
-  transform: translateY(-54%);
+  transform: translateY(-50%);
   pointer-events: none;
   z-index: 1;
 }
@@ -4039,11 +4017,11 @@ body {
 .team-cards-row {
   position: relative;
   z-index: 2;
-  max-width: 1260px;
+  max-width: 1080px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 34px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
   align-items: start;
 }
 
@@ -4058,55 +4036,35 @@ body {
   transform: translateY(calc(var(--card-offset, 0px) - 8px));
 }
 
-.team-card-frame {
-  position: relative;
+.team-card-clean {
   width: 100%;
-  aspect-ratio: 1 / 1.05;
+  aspect-ratio: 3 / 3.85;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  box-shadow: 0 22px 48px rgba(9, 40, 41, 0.09);
   margin-bottom: 18px;
-}
-
-.team-card-backdrop {
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  background: var(--card-bg, #D7CDEA);
-  transform: rotate(var(--card-rotate, -2deg));
-  box-shadow: 0 22px 46px rgba(9, 40, 41, 0.09);
+  transform: rotate(var(--card-rotate, -1.5deg));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
-.team-member-item:hover .team-card-backdrop {
+.team-member-item:hover .team-card-clean {
   transform: rotate(0deg) scale(1.02);
-  box-shadow: 0 28px 58px rgba(9, 40, 41, 0.14);
+  box-shadow: 0 28px 60px rgba(9, 40, 41, 0.14);
 }
 
-.team-card-photo {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: 0;
-  top: -12%;
-  border-radius: 16px;
-  overflow: hidden;
-  transform: rotate(var(--card-rotate, -2deg));
-  box-shadow: 0 18px 34px rgba(9, 40, 41, 0.14);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.team-member-item:hover .team-card-photo {
-  transform: rotate(0deg) translateY(-4px);
-}
-
-.team-card-photo img {
+.team-card-clean img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   display: block;
 }
 
 .team-member-meta h3 {
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 3px;

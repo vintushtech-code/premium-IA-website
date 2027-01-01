@@ -293,7 +293,7 @@ const INITIAL_MESSAGES = [
 ];
 
 const DEMO_REPLIES = [
-  "Thank you for reaching out, Arjun. I have logged your note in the VintusTech advisory desk and will review your latest CAS allocations ahead of our quarterly check-in. (Demo auto-reply)",
+  "Thank you for reaching out, Arjun. I have logged your note in the Vintustack Demo IA advisory desk and will review your latest CAS allocations ahead of our quarterly check-in. (Demo auto-reply)",
   "Noted! For any execution step, remember your investments stay in your own demat/MFCentral folio—I have also updated the phasing memo in your Document Vault. (Demo auto-reply)",
   "Great question—I will include a side-by-side Direct vs. Regular tax comparison before we schedule our next review call. Typical advisor response SLA is under 48 hours. (Demo auto-reply)",
 ];
@@ -376,15 +376,11 @@ function NavIcon({ id }) {
 
 function BrandLogo() {
   return (
-    <span className="vt-logo-mark" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M4 5L10.5 19H13.5L20 5H16.6L12 15.2L7.4 5H4Z"
-          fill="#F7F5F0"
-        />
-        <circle cx="12" cy="6.2" r="2" fill="#E8C089" />
-      </svg>
-    </span>
+    <img
+      src="/assets/vintustack-logo.png"
+      alt="Vintustack Demo IA"
+      className="vt-logo-img"
+    />
   );
 }
 
@@ -450,7 +446,7 @@ export default function ClientPortal({ onExit }) {
           <div className="portal-auth-brand">
             <BrandLogo />
             <div>
-              <strong>VintusTech</strong>
+              <strong>Vintustack Demo IA</strong>
               <small className="mono">SEBI Reg. INA000019482</small>
             </div>
           </div>
@@ -573,7 +569,7 @@ export default function ClientPortal({ onExit }) {
         `PDF • ${Math.max(1, Math.round(file.size / 1024))} KB`,
         today,
       ],
-      summary: `Client-uploaded PDF document (${file.name}) safely stored in the VintusTech encrypted vault.`,
+      summary: `Client-uploaded PDF document (${file.name}) safely stored in the Vintustack Demo IA encrypted vault.`,
       blobUrl: URL.createObjectURL(file),
     };
     setVaultDocs((prev) => [newDoc, ...prev]);
@@ -607,7 +603,7 @@ export default function ClientPortal({ onExit }) {
           id: Date.now() + 1,
           sender: "advisor",
           author: "Raghavendra Kulkarni, CFA, CFP",
-          time: "Just now • VintusTech Desk",
+          time: "Just now • Vintustack Demo IA Desk",
           text: replyText,
         },
       ]);
@@ -623,7 +619,7 @@ export default function ClientPortal({ onExit }) {
         <div className="portal-sidebar-brand">
           <BrandLogo />
           <div>
-            <strong>VintusTech</strong>
+            <strong>Vintustack Demo IA</strong>
             <small className="mono">VT-CL-2041</small>
           </div>
         </div>
@@ -1310,7 +1306,7 @@ export default function ClientPortal({ onExit }) {
               </div>
             )}
             <div className="pdf-modal-foot">
-              <span className="mono">VintusTech Encrypted Vault • Demo PDF Preview</span>
+              <span className="mono">Vintustack Demo IA Encrypted Vault • Demo PDF Preview</span>
               <button type="button" className="portal-btn-primary sm" onClick={() => setOpenPdf(null)}>
                 Close PDF
               </button>

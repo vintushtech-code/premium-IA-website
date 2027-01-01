@@ -10,7 +10,7 @@ const FAQS = [
     num: "01",
     category: "Custody & Safety",
     stat: "0% Fund Custody",
-    question: "Do I transfer my money to VintusTech's bank account?",
+    question: "Do I transfer my money to Vintustack Demo IA's bank account?",
     answer:
       "Never. Under SEBI Investment Advisers regulations, we cannot take custody of client funds or execute trades on your behalf. Your investments stay in your own demat account, MFCentral, or AMC folios in your sole or joint name.",
   },

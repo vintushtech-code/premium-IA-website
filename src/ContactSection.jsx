@@ -106,7 +106,7 @@ export default function ContactSection() {
       className={`contact-section ${submitted ? "is-submitted" : ""}`}
       id="contact"
       ref={sectionRef}
-      aria-label="Contact VintusTech"
+      aria-label="Contact Vintustack Demo IA"
     >
       {/* RIGHT FULL-BLEED SCENIC PHOTO (covered cleanly when form closes left -> right) */}
       <div className="contact-media" aria-hidden="true">
@@ -251,7 +251,7 @@ export default function ContactSection() {
           <span className="contact-dot">.</span>
         </h2>
         <p>
-          Your inquiry has been received by the VintusTech desk (demo submission). Our Principal Officer typically responds within 48 hours.
+          Your inquiry has been received by the Vintustack Demo IA desk (demo submission). Our Principal Officer typically responds within 48 hours.
         </p>
         <button type="button" className="contact-btn-attach" onClick={handleReset}>
           Send another message

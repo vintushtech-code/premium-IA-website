@@ -12,37 +12,25 @@ const TEAM_MEMBERS = [
     id: "raghavendra",
     name: "Raghavendra Kulkarni",
     role: "Principal Officer & Founder • CFA, CFP",
-    image: "/assets/mandate-planning.jpg",
-    bg: "#D7CDEA",
-    rotate: "-2.8deg",
-    offsetY: "18px",
+    image: "/assets/team-1.png",
+    rotate: "-2.2deg",
+    offsetY: "14px",
   },
   {
     id: "meera",
     name: "Meera Deshmukh",
     role: "Compliance & Grievance Officer • ACS",
-    image: "/assets/mandate-transition.jpg",
-    bg: "#F2C6BA",
-    rotate: "2.4deg",
+    image: "/assets/team-2.png",
+    rotate: "2deg",
     offsetY: "-10px",
   },
   {
     id: "vikram",
     name: "Vikramaditya Rao",
     role: "Quantitative Research Director • FRM",
-    image: "/assets/mandate-retirement.jpg",
-    bg: "#CBE3DF",
-    rotate: "-2.2deg",
-    offsetY: "14px",
-  },
-  {
-    id: "ananya",
-    name: "Ananya Iyer",
-    role: "NRI & Cross-Border Desk Lead • CA",
-    image: "/assets/mandate-nri.jpg",
-    bg: "#F0E0BF",
-    rotate: "2.1deg",
-    offsetY: "-4px",
+    image: "/assets/team-3.png",
+    rotate: "-1.6deg",
+    offsetY: "12px",
   },
 ];
 
@@ -172,7 +160,7 @@ const TESTIMONIALS = [
     id: "rao",
     headline: "RNOR window planned with zero tax surprises",
     quote:
-      "“Returning from Singapore felt daunting until VintusTech sequenced our NRE, NRO, and PFIC-safe India allocations calmly.”",
+      "“Returning from Singapore felt daunting until Vintustack Demo IA sequenced our NRE, NRO, and PFIC-safe India allocations calmly.”",
     name: "Vikramaditya Rao",
     role: "Returning NRI • Hyderabad",
     image: "/assets/mandate-nri.jpg",
@@ -365,41 +353,41 @@ export default function App() {
         }
       );
 
-      // 4B. Premium About Split-to-Unified Converge Animation
+      // 4B. Premium About Split-to-Unified Converge Animation (Scroll-down merges, scroll-up separates back!)
       const aboutTl = gsap.timeline({
         scrollTrigger: {
           trigger: "#about",
-          start: "top 90%",
+          start: "top 92%",
           end: "center 52%",
-          scrub: 1.2,
+          scrub: 1.1,
         },
       });
 
       aboutTl
         .fromTo(
           ".about-converge-media",
-          { x: -130, rotate: -1.6, opacity: 0.15, borderRadius: "28px" },
-          { x: 0, rotate: 0, opacity: 1, borderRadius: "0px", ease: "power2.out" },
+          { x: -120, rotate: -1.4, opacity: 0.2 },
+          { x: 0, rotate: 0, opacity: 1, ease: "power2.out" },
           0
         )
         .fromTo(
           ".about-converge-copy",
-          { x: 130, rotate: 1.6, opacity: 0.15, borderRadius: "28px" },
-          { x: 0, rotate: 0, opacity: 1, borderRadius: "0px", ease: "power2.out" },
+          { x: 120, rotate: 1.4, opacity: 0.2 },
+          { x: 0, rotate: 0, opacity: 1, ease: "power2.out" },
           0
         )
         .fromTo(
           ".about-unified-card",
           {
             boxShadow: "0 0 0 rgba(9, 40, 41, 0)",
-            borderColor: "rgba(226, 219, 208, 0)",
+            borderColor: "rgba(206, 196, 181, 0)",
           },
           {
-            boxShadow: "0 34px 90px rgba(9, 40, 41, 0.11)",
-            borderColor: "rgba(206, 196, 181, 0.75)",
+            boxShadow: "0 26px 70px rgba(9, 40, 41, 0.08)",
+            borderColor: "rgba(206, 196, 181, 0.7)",
             ease: "power2.out",
           },
-          0.35
+          0.4
         )
         .fromTo(
           ".about-seam-line",
@@ -407,6 +395,26 @@ export default function App() {
           { scaleY: 1, opacity: 1, ease: "power2.out" },
           0.55
         );
+
+      // 4C. Team Curved Line Scroll-Draw Animation (Left → Right on scroll)
+      const teamPath = document.querySelector("#teamCurvePath");
+      if (teamPath) {
+        const pathLen = teamPath.getTotalLength();
+        gsap.set(teamPath, {
+          strokeDasharray: pathLen,
+          strokeDashoffset: pathLen,
+        });
+        gsap.to(teamPath, {
+          strokeDashoffset: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#team",
+            start: "top 86%",
+            end: "bottom 42%",
+            scrub: 1.2,
+          },
+        });
+      }
 
       // 5. Scroll-Triggered Horizontal Expanding Testimonials Carousel
       ScrollTrigger.create({
@@ -503,13 +511,12 @@ export default function App() {
               navigateTo("home");
             }}
           >
-            <span className="vt-logo-mark" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path d="M4 5L10.5 19H13.5L20 5H16.6L12 15.2L7.4 5H4Z" fill="#F7F5F0" />
-                <circle cx="12" cy="6.2" r="2" fill="#E8C089" />
-              </svg>
-            </span>
-            <span className="brand-name">VintusTech</span>
+            <img
+              src="/assets/vintustack-logo.png"
+              alt="Vintustack Demo IA"
+              className="vt-logo-img"
+            />
+            <span className="brand-name">Vintustack Demo IA</span>
           </a>
 
           <nav className="header-nav" aria-label="Primary">
@@ -585,7 +592,7 @@ export default function App() {
               {/* Layer 1: Full Golden-Hour Architectural Photo */}
               <img
                 src="/assets/hero-pavilion.jpg"
-                alt="VintusTech Private Wealth Pavilion"
+                alt="Vintustack Demo IA Private Wealth Pavilion"
                 className="hero-layer hero-bg"
                 id="heroBgImg"
               />
@@ -661,7 +668,7 @@ export default function App() {
             <div className="blueprint-seamless-wrap">
               <img
                 src="/assets/foundation-blueprint.jpg"
-                alt="Underground architectural foundation cross-section aligned directly beneath the four bronze columns of VintusTech pavilion"
+                alt="Underground architectural foundation cross-section aligned directly beneath the four bronze columns of Vintustack Demo IA pavilion"
                 className="blueprint-img"
                 id="blueprintImg"
               />
@@ -722,21 +729,14 @@ export default function App() {
               </div>
 
               <div className="about-unified-card">
-                {/* LEFT HALF: Architectural Image sliding from the Left */}
+                {/* LEFT HALF: Clean Architectural Image (Zero Overlapping Text!) */}
                 <div className="about-converge-media">
-                  <img src="/assets/hero-hq.jpg" alt="VintusTech Mumbai BKC advisory office" />
-                  <div className="about-media-scrim" aria-hidden="true" />
-                  <div className="about-media-top-badge mono">
-                    <span>Est. Mumbai BKC</span>
-                    <span>•</span>
-                    <span>Zero Commission</span>
+                  <div className="about-photo-box">
+                    <img src="/assets/hero-hq.jpg" alt="Vintustack Demo IA Mumbai BKC advisory office" />
                   </div>
-                  <div className="about-media-caption">
-                    <div>
-                      <strong>Maker Maxity Advisory Desk</strong>
-                      <span className="mono">4th North Avenue • Bandra Kurla Complex</span>
-                    </div>
-                    <em className="mono">19.0653° N</em>
+                  <div className="about-media-footer mono">
+                    <span>Maker Maxity • Bandra Kurla Complex, Mumbai</span>
+                    <span>19.0653° N</span>
                   </div>
                 </div>
 
@@ -745,12 +745,12 @@ export default function App() {
 
                 {/* RIGHT HALF: Editorial Content sliding from the Right */}
                 <div className="about-converge-copy">
-                  <p className="eyebrow mono">About VintusTech</p>
+                  <p className="eyebrow mono">About Vintustack Demo IA</p>
                   <h2>
                     Built on <em>CFA Institute ethics</em> and SEBI fiduciary law.
                   </h2>
                   <p className="about-inline-lead">
-                    VintusTech Advisors Pvt. Ltd. is an independent, fee-only Investment Adviser designed for families who value calm, written strategy over commission-driven product sales.
+                    Vintustack Demo IA is an independent, fee-only Investment Adviser designed for families who value calm, written strategy over commission-driven product sales.
                   </p>
 
                   <div className="about-pledge-band">
@@ -968,7 +968,7 @@ export default function App() {
             </div>
 
             <div className="team-stage">
-              {/* Continuous organic looping SVG line weaving behind the tilted cards */}
+              {/* Continuous organic looping SVG line drawing LEFT → RIGHT on scroll */}
               <svg
                 className="team-curve-svg"
                 viewBox="0 0 1440 420"
@@ -977,11 +977,12 @@ export default function App() {
                 aria-hidden="true"
               >
                 <path
+                  id="teamCurvePath"
                   d="M-40 278 C140 318, 250 326, 330 245 C405 170, 385 68, 468 78 C550 88, 520 205, 595 224 C670 242, 745 202, 860 220 C990 240, 1110 262, 1265 236 C1355 222, 1420 206, 1490 218"
                   stroke="#9A5B13"
-                  strokeWidth="2.4"
+                  strokeWidth="2.6"
                   strokeLinecap="round"
-                  opacity="0.72"
+                  opacity="0.78"
                 />
               </svg>
 
@@ -991,16 +992,12 @@ export default function App() {
                     className="team-member-item"
                     key={member.id}
                     style={{
-                      "--card-bg": member.bg,
                       "--card-rotate": member.rotate,
                       "--card-offset": member.offsetY,
                     }}
                   >
-                    <div className="team-card-frame">
-                      <div className="team-card-backdrop" />
-                      <div className="team-card-photo">
-                        <img src={member.image} alt={member.name} />
-                      </div>
+                    <div className="team-card-clean">
+                      <img src={member.image} alt={member.name} />
                     </div>
                     <div className="team-member-meta">
                       <h3>{member.name}</h3>
@@ -1075,7 +1072,7 @@ export default function App() {
       <footer className="site-footer" id="compliance">
         <div className="footer-inner">
           <div className="footer-brand">
-            <strong>VintusTech Advisors Pvt. Ltd.</strong>
+            <strong>Vintustack Demo IA</strong>
             <span className="mono">SEBI Reg. No.: INA000019482 • BASL ID: BASL-2184</span>
             <p>Suite 402, Maker Maxity, 4th North Avenue, Bandra Kurla Complex, Mumbai — 400051</p>
           </div>
