@@ -6,96 +6,151 @@ gsap.registerPlugin(ScrollTrigger);
 
 const MANDATES = [
   {
-    id: "planning",
+    id: "discovery",
     index: "01",
-    title: "Comprehensive Financial Plan",
-    status: "Core Mandate • 2–3 Weeks",
+    title: "Discovery & CAS Audit",
+    status: "Days 1–3",
     image: "/assets/mandate-planning.jpg",
     summary:
-      "Cashflow mapping, emergency runway sizing, pure-term & health insurance adequacy (HLV), debt payoff sequencing, and inflation-indexed goal roadmaps.",
-    deliverables: ["Written IPS", "Cashflow Sheet", "Insurance Audit"],
+      "Review CAMS/KFintech CAS, RSUs, insurance policies, and identify regular-plan commission drag across every family folio.",
+    deliverables: ["CAS Scan", "RSU Review", "Commission Drag"],
+  },
+  {
+    id: "risk",
+    index: "02",
+    title: "Risk Profile & MITC",
+    status: "Days 4–10",
+    image: "/assets/mandate-transition.jpg",
+    summary:
+      "Complete CKYC verification, SEBI-mandated Risk Profiling, and sign the transparent Advisory Agreement & MITC.",
+    deliverables: ["CKYC Check", "Risk Profile", "Signed MITC"],
+  },
+  {
+    id: "ips",
+    index: "03",
+    title: "Written IPS & Plan",
+    status: "Days 11–20",
+    image: "/assets/mandate-retirement.jpg",
+    summary:
+      "Receive a binding Investment Policy Statement, 5–7 fund Direct core, and a tax-harvested transition schedule.",
+    deliverables: ["Written IPS", "Direct Core", "Switch Schedule"],
+  },
+  {
+    id: "reviews",
+    index: "04",
+    title: "Quarterly Reviews",
+    status: "Ongoing",
+    image: "/assets/mandate-nri.jpg",
+    summary:
+      "Rolling fund health diagnostics, LTCG harvesting every March, and direct Principal Officer portal access.",
+    deliverables: ["Fund Health", "LTCG Harvest", "Portal Access"],
+  },
+];
+
+const SERVICES_GRID = [
+  {
+    id: "comprehensive",
+    title: "Comprehensive Plan",
+    subtitle: "Core Mandate • 2–3 Weeks",
+    tag: "₹45,000/yr",
+    image: "/assets/mandate-planning.jpg",
+    meta: ["Written IPS", "Cashflow", "HLV Audit", "Debt Plan"],
   },
   {
     id: "transition",
-    index: "02",
-    title: "Regular-to-Direct Transition",
-    status: "Zero Drag • Ongoing",
+    title: "Regular to Direct",
+    subtitle: "Portfolio Cleanup • Ongoing",
+    tag: "0% Trail",
     image: "/assets/mandate-transition.jpg",
-    summary:
-      "Tax-aware exit from underperforming regular plans using annual ₹1.25L LTCG exemptions, consolidating 20+ schemes into a high-conviction 5–7 fund core.",
-    deliverables: ["Overlap Matrix", "Phased Switch Schedule", "0% Trail Audit"],
+    meta: ["CAS Audit", "Overlap", "₹1.25L LTCG", "5–7 Core"],
   },
   {
-    id: "retirement",
-    index: "03",
-    title: "3-Bucket SWP & Longevity",
-    status: "Retirement • 30-Yr Plan",
+    id: "swp",
+    title: "3-Bucket SWP",
+    subtitle: "Retirement & Longevity",
+    tag: "30-Yr Plan",
     image: "/assets/mandate-retirement.jpg",
-    summary:
-      "Sequence-of-returns protection combining Arbitrage, Short-Duration Debt, and Direct Equity sleeves calibrated to 7%–8% Indian lifestyle inflation.",
-    deliverables: ["30-Year Cashflow Ladder", "Monthly SWP Plan"],
+    meta: ["Arbitrage", "Short Debt", "Direct Equity", "SWP"],
   },
   {
     id: "nri",
-    index: "04",
-    title: "NRI & Returning Indian Advisory",
-    status: "Cross-Border • RNOR",
+    title: "NRI & RNOR Desk",
+    subtitle: "Cross-Border Advisory",
+    tag: "Global",
     image: "/assets/mandate-nri.jpg",
-    summary:
-      "RNOR tax-window planning, NRE/NRO/FCNR structuring, PFIC-safe India allocations, and FEMA-compliant repatriation strategy for global families.",
-    deliverables: ["RNOR Calendar", "FEMA Consolidation"],
+    meta: ["NRE/NRO", "FCNR", "PFIC-Safe", "FEMA"],
+  },
+  {
+    id: "founders",
+    title: "Founders & CXOs",
+    subtitle: "RSU & ESOP Liquidity",
+    tag: "0.65% AUA",
+    image: "/assets/hero-hq.jpg",
+    meta: ["RSU Trim", "Direct Core", "Tax Pack", "Portal"],
+  },
+  {
+    id: "family",
+    title: "Family Office",
+    subtitle: "₹5Cr+ Multi-Generational",
+    tag: "≤ 2.5% Cap",
+    image: "/assets/hero-pavilion.jpg",
+    meta: ["Dedicated PO", "Yield Ladder", "Monthly", "Estate"],
   },
 ];
 
-const PILLARS = [
+const TESTIMONIALS = [
   {
-    num: "01",
-    title: "Risk Profile",
-    desc: "CKYC verification and SEBI-mandated suitability scoring before any recommendation.",
+    id: "mehta",
+    headline: "₹2.4L saved every year in trail commissions",
+    quote:
+      "“Moving 19 regular funds into a 6-fund Direct core gave us total clarity—without a single sales call or hidden expense.”",
+    name: "Arjun & Neha Mehta",
+    role: "Tech Executive Family • Mumbai",
+    image: "/assets/mandate-planning.jpg",
   },
   {
-    num: "02",
-    title: "Written IPS",
-    desc: "Binding Investment Policy Statement anchored to family goals and drawdown comfort.",
+    id: "nair",
+    headline: "22 funds consolidated into 6 Direct cores",
+    quote:
+      "“For the first time in a decade, we have a binding written IPS and understand exactly why we hold every single rupee.”",
+    name: "Priya Nair",
+    role: "Founder & CFO • Bengaluru",
+    image: "/assets/mandate-transition.jpg",
   },
   {
-    num: "03",
-    title: "Direct Core",
-    desc: "100% Direct-Plan mutual funds & sovereign debt—eliminating 1.0%–1.5% annual trail drag.",
+    id: "kulkarni",
+    headline: "30-year SWP ladder built for inflation",
+    quote:
+      "“Our retirement cashflow is structured bucket by bucket. Market swings no longer disrupt our family’s monthly peace.”",
+    name: "Dr. Suresh & Anjali Kulkarni",
+    role: "Retired Surgeons • Pune",
+    image: "/assets/mandate-retirement.jpg",
   },
   {
-    num: "04",
-    title: "Audit Trail",
-    desc: "Quarterly rolling fund diagnostics, March LTCG harvesting, and full rationale logs.",
-  },
-];
-
-const COMPARISON = [
-  {
-    dim: "Legal Duty",
-    kosh: "Fiduciary Standard — Client interest legally first",
-    bank: "Suitability / Distribution — Product sales incentives",
+    id: "rao",
+    headline: "RNOR window planned with zero tax surprises",
+    quote:
+      "“Returning from Singapore felt daunting until Kosh sequenced our NRE, NRO, and PFIC-safe India allocations calmly.”",
+    name: "Vikramaditya Rao",
+    role: "Returning NRI • Hyderabad",
+    image: "/assets/mandate-nri.jpg",
   },
   {
-    dim: "Mutual Fund Class",
-    kosh: "100% Direct Plans (0% trail commission)",
-    bank: "Regular Plans (0.85%–1.45% annual trail in NAV)",
-  },
-  {
-    dim: "Fee Structure",
-    kosh: "Fixed Fee (≤ ₹1.51L/yr) or AUA (≤ 2.5%)",
-    bank: "Hidden inside expense ratios, ULIP & PMS spreads",
-  },
-  {
-    dim: "Custody of Funds",
-    kosh: "Never — capital stays in your own demat / folio",
-    bank: "Cross-sold via locked-in or distributor-coded folios",
+    id: "iyer",
+    headline: "RSU concentration cut from 64% to 18%",
+    quote:
+      "“Tax-harvested exits every March de-risked our balance sheet without triggering avoidable capital gains.”",
+    name: "Meera Iyer",
+    role: "Senior VP Product • Gurugram",
+    image: "/assets/hero-hq.jpg",
   },
 ];
 
 export default function App() {
   const rootRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [testimonialProgress, setTestimonialProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -204,64 +259,7 @@ export default function App() {
         }
       );
 
-      gsap.from(".foundations-heading h2, .foundations-side", {
-        y: 32,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.85,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".foundations-overlay-content",
-          start: "top 86%",
-          toggleActions: "play none none reverse",
-        },
-      });
-
-      gsap.from(".pillar-card", {
-        y: 28,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.7,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".pillars-grid",
-          start: "top 84%",
-          toggleActions: "play none none reverse",
-        },
-      });
-
-      // 4. Kinetic Dotted Path Draw on Scroll
-      const path = document.getElementById("dottedCurve");
-      if (path) {
-        const len = path.getTotalLength();
-        gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-        gsap.to(path, {
-          strokeDashoffset: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#editorial",
-            start: "top 80%",
-            end: "center 40%",
-            scrub: 1.2,
-          },
-        });
-      }
-
-      gsap.from(".float-chip", {
-        y: 24,
-        rotation: -12,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 0.8,
-        ease: "back.out(1.6)",
-        scrollTrigger: {
-          trigger: "#editorial",
-          start: "top 72%",
-          toggleActions: "play none none reverse",
-        },
-      });
-
-      // 5. Mandates & Fees Reveal
+      // 4. Mandates & Fees Reveal
       gsap.from(".mandates-layout", {
         y: 36,
         opacity: 0,
@@ -271,6 +269,59 @@ export default function App() {
           trigger: "#mandates",
           start: "top 78%",
           toggleActions: "play none none reverse",
+        },
+      });
+
+      // 4. Services Header & Cards Scroll-Appear Choreography
+      gsap.fromTo(
+        ".services-header h2, .services-header p",
+        { y: 38, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.14,
+          duration: 0.85,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: "#services",
+            start: "top 86%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".service-card",
+        { y: 56, opacity: 0, scale: 0.94 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          stagger: { amount: 0.55, from: "start" },
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: ".services-grid",
+            start: "top 90%",
+            end: "center 55%",
+            scrub: 1.1,
+          },
+        }
+      );
+
+      // 5. Scroll-Triggered Horizontal Expanding Testimonials Carousel
+      ScrollTrigger.create({
+        trigger: "#testimonials",
+        start: "top top",
+        end: "+=2600",
+        pin: true,
+        scrub: 0.6,
+        onUpdate: (self) => {
+          setTestimonialProgress(self.progress);
+          const idx = Math.min(
+            TESTIMONIALS.length - 1,
+            Math.floor(self.progress * TESTIMONIALS.length)
+          );
+          setActiveTestimonial(idx);
         },
       });
 
@@ -329,11 +380,11 @@ export default function App() {
           </a>
 
           <nav className="header-nav" aria-label="Primary">
-            <a href="#foundations">Foundations</a>
-            <a href="#editorial">Philosophy</a>
-            <a href="#mandates">Mandates</a>
+            <a href="#foundations">Architecture</a>
+            <a href="#mandates">Advisory</a>
             <a href="#fees">Fees</a>
-            <a href="#compliance">Compliance</a>
+            <a href="#services">Services</a>
+            <a href="#compliance">SEBI Compliance</a>
           </nav>
 
           <a href="#fees" className="btn-pill">
@@ -360,9 +411,9 @@ export default function App() {
             <div className="hero-kicker-row" id="heroUpperStack">
               <span className="hero-side-note mono">SEBI Reg. INA000019482</span>
               <p className="hero-upper-line">
-                Built <em>in service of</em> Lasting
+                Independent <em>fee-only</em> wealth
               </p>
-              <span className="hero-side-note mono">Zero-Commission IA</span>
+              <span className="hero-side-note mono">BASL-2184 • Zero Commission</span>
             </div>
             <h1 className="hero-masked-word" id="heroMaskedWord">
               Trust
@@ -383,8 +434,8 @@ export default function App() {
 
           {/* Floating pill CTA sitting right above the roofline */}
           <div className="hero-cta-floating" id="heroCtaFloat">
-            <a href="#mandates" className="btn-pill">
-              Explore Mandates <span aria-hidden="true">→</span>
+            <a href="#services" className="btn-pill">
+              Commission Audit <span aria-hidden="true">→</span>
             </a>
           </div>
 
@@ -393,19 +444,19 @@ export default function App() {
             <div className="hero-proof">
               <div className="proof-item">
                 <strong>0%</strong>
-                <span>Product Commissions</span>
+                <span>Product Commissions or Kickbacks</span>
               </div>
               <div className="proof-item">
                 <strong>₹1,51,000</strong>
-                <span>SEBI Fixed-Fee Cap / Yr</span>
+                <span>SEBI Fixed-Fee Statutory Cap / Yr</span>
               </div>
               <div className="proof-item">
                 <strong>21 Days</strong>
-                <span>Max Grievance SLA</span>
+                <span>Max SEBI Grievance SLA</span>
               </div>
             </div>
             <a href="#foundations" className="hero-explore mono">
-              Scroll to blueprint <span aria-hidden="true">↓</span>
+              Explore 30-day plan <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
@@ -431,63 +482,46 @@ export default function App() {
             id="blueprintImg"
           />
         </div>
-
-        <div className="foundations-overlay-content">
-          <div className="foundations-heading">
-            <span className="foundations-side left mono">Fiduciary Law</span>
-            <h2>
-              With <em>Strong</em> Foundations
-            </h2>
-            <span className="foundations-side right mono">Written IPS</span>
-          </div>
-
-          <div className="pillars-grid">
-            {PILLARS.map((pillar) => (
-              <article className="pillar-card" key={pillar.num}>
-                <span className="pillar-num mono">{pillar.num} / PILLAR</span>
-                <h3>{pillar.title}</h3>
-                <p>{pillar.desc}</p>
-              </article>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* =========================================================
-          3. KINETIC EDITORIAL STATEMENT & FIDUCIARY ALIGNMENT
+          2B. PREMIER ADVISORY SERVICES GRID (3×2 Minimal Cards)
           ========================================================= */}
-      <section className="editorial-section" id="editorial">
-        <div className="editorial-inner">
-          <svg className="dotted-path-svg" viewBox="0 0 1200 260" fill="none" aria-hidden="true">
-            <path
-              id="dottedCurve"
-              d="M-20,210 C220,40 420,240 640,120 C840,10 1010,175 1220,60"
-              stroke="#9A5B13"
-              strokeWidth="1.6"
-              strokeDasharray="6 8"
-            />
-          </svg>
-
-          <div className="kinetic-quote">
-            <p className="eyebrow mono">Fiduciary Philosophy</p>
+      <section className="services-section" id="services">
+        <div className="services-inner">
+          <div className="services-header">
             <h2>
-              Advice <em>for</em> families who <span className="float-chip">0% Drag</span> value{" "}
-              <em>clarity</em> over <span className="float-chip">SEBI IA</span> commission noise.
+              Explore our
+              <br />
+              Advisory Services
             </h2>
+            <p>
+              Every engagement starts with a SEBI-compliant Risk Profile, written IPS, and Direct-Plan core—billed transparently with zero hidden commissions.
+            </p>
           </div>
 
-          <div className="comparison-strip">
-            <div className="comp-row comp-head mono">
-              <span>Dimension</span>
-              <span>Kosh Fiduciary (SEBI IA)</span>
-              <span>Bank Wealth / MFD (Commission Model)</span>
-            </div>
-            {COMPARISON.map((row) => (
-              <div className="comp-row" key={row.dim}>
-                <span className="comp-dim">{row.dim}</span>
-                <span className="comp-kosh">{row.kosh}</span>
-                <span className="comp-bank">{row.bank}</span>
-              </div>
+          <div className="services-grid">
+            {SERVICES_GRID.map((svc) => (
+              <article className="service-card" key={svc.id}>
+                <div className="service-img-wrap">
+                  <img src={svc.image} alt={svc.title} />
+                </div>
+                <div className="service-body">
+                  <div className="service-main-row">
+                    <div className="service-title-col">
+                      <h3>{svc.title}</h3>
+                      <span className="service-sub">{svc.subtitle}</span>
+                    </div>
+                    <div className="service-divider" aria-hidden="true" />
+                    <div className="service-tag-col mono">{svc.tag}</div>
+                  </div>
+                  <div className="service-meta">
+                    {svc.meta.map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -500,11 +534,11 @@ export default function App() {
         <div className="mandates-inner">
           <div className="mandates-header">
             <div>
-              <p className="eyebrow mono">Advisory Mandates</p>
-              <h2>Structured, goal-anchored advice.</h2>
+              <p className="eyebrow mono">Onboarding Process</p>
+              <h2>How we work in your first 30 days.</h2>
             </div>
             <p>
-              Hover or select any mandate to preview how we architect cashflows, tax-aware transitions, and multi-generational continuity.
+              Hover or select any step to preview our structured fiduciary process—from initial CAS audit to ongoing quarterly reviews.
             </p>
           </div>
 
@@ -543,7 +577,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right: Minimal Interactive List */}
+            {/* Right: Minimal Card-Style Process Steps (Matches Services UI) */}
             <div className="mandates-list">
               {MANDATES.map((m, idx) => (
                 <article
@@ -554,9 +588,10 @@ export default function App() {
                 >
                   <div className="mandate-row-top">
                     <div className="mandate-row-title">
-                      <span className="mandate-index mono">{m.index}</span>
+                      <span className="mandate-index mono">STEP {m.index}</span>
                       <h3>{m.title}</h3>
                     </div>
+                    <div className="mandate-divider" aria-hidden="true" />
                     <span className="mandate-status mono">{m.status}</span>
                   </div>
                   <div className="mandate-detail">
@@ -570,6 +605,89 @@ export default function App() {
                 </article>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          4B. SCROLL-DRIVEN EXPANDING TESTIMONIALS (Calendly-Style)
+          ========================================================= */}
+      <section className="testimonials-section" id="testimonials">
+        <div className="testimonials-inner">
+          <div className="testimonials-header">
+            <p className="testimonials-eyebrow mono">Client Stories</p>
+            <h2>
+              Real families. Real
+              <br />
+              clarity.
+            </h2>
+          </div>
+
+          <div className="t-carousel" role="region" aria-label="Client testimonials">
+            {TESTIMONIALS.map((item, idx) => {
+              const dist = Math.abs(idx - activeTestimonial);
+              const isActive = idx === activeTestimonial;
+              const isNear = dist === 1;
+              const isFar = dist >= 2;
+              return (
+                <div className="t-slot" key={item.id}>
+                  {idx > 0 && <span className="t-connector" aria-hidden="true" />}
+                  <article
+                    className={`t-card ${isActive ? "active" : ""} ${isNear ? "near" : ""} ${isFar ? "far" : ""}`}
+                    onClick={() => setActiveTestimonial(idx)}
+                  >
+                    {isActive ? (
+                      <div className="t-card-active-inner">
+                        <div className="t-copy">
+                          <h3>{item.headline}</h3>
+                          <p className="t-quote">{item.quote}</p>
+                          <div className="t-badges">
+                            <span className="t-pill">{item.name}</span>
+                            <span className="t-pill">{item.role}</span>
+                          </div>
+                        </div>
+                        <div className="t-media-active">
+                          <img src={item.image} alt={item.name} />
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="t-media-strip">
+                        <img src={item.image} alt={item.name} />
+                      </div>
+                    )}
+                  </article>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="t-dots" role="tablist" aria-label="Select testimonial">
+            {TESTIMONIALS.map((item, idx) => {
+              const isActive = idx === activeTestimonial;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`View story from ${item.name}`}
+                  className={`t-dot ${isActive ? "active" : ""}`}
+                  onClick={() => setActiveTestimonial(idx)}
+                >
+                  {isActive && (
+                    <span
+                      className="t-dot-fill"
+                      style={{
+                        width: `${Math.min(
+                          100,
+                          Math.max(20, (testimonialProgress * TESTIMONIALS.length - idx) * 100)
+                        )}%`,
+                      }}
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
