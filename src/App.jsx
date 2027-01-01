@@ -443,19 +443,6 @@ export default function App() {
         },
       });
 
-      gsap.from(".fee-card", {
-        y: 28,
-        opacity: 0,
-        stagger: 0.14,
-        duration: 0.75,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: "#fees",
-          start: "top 80%",
-          toggleActions: "play none none reverse",
-        },
-      });
-
       // Sort & refresh all ScrollTriggers in strict top-to-bottom DOM order so pinned
       // #testimonials and #faq spacers never overlap or miscalculate offsets.
       ScrollTrigger.sort();
@@ -1034,51 +1021,6 @@ export default function App() {
           </section>
 
           {/* =========================================================
-          5. TRANSPARENT SEBI-CAPPED FEES
-          ========================================================= */}
-          <section className="fees-section" id="fees">
-            <div className="fees-inner">
-              <div className="fees-head">
-                <p className="eyebrow mono">SEBI (Investment Advisers) Regulations</p>
-                <h2>Transparent, Statutory-Capped Fees</h2>
-                <p>
-                  We charge either Fixed-Fee Mode (capped at ₹1,51,000/yr) or AUA Mode (capped at 2.5% p.a.)—never both for the same client.
-                </p>
-              </div>
-
-              <div className="fees-grid">
-                <article className="fee-card featured">
-                  <span className="fee-tag mono">Most Popular • Fixed Fee Mode</span>
-                  <h3>Flat-Fee Comprehensive Retainer</h3>
-                  <p className="fee-price mono">
-                    ₹45,000 + GST <small>per year • SEBI cap: ₹1,51,000/yr</small>
-                  </p>
-                  <ul className="fee-list">
-                    <li>SEBI-compliant Risk Profiling &amp; Written IPS</li>
-                    <li>Full Regular-to-Direct Portfolio Transition Plan</li>
-                    <li>Quarterly Diagnostics &amp; Tax-Harvested Rebalancing</li>
-                    <li>Client Portal &amp; Family Account Access</li>
-                  </ul>
-                </article>
-
-                <article className="fee-card">
-                  <span className="fee-tag mono">HNI / Family Office • AUA Mode</span>
-                  <h3>Assets Under Advice Mandate</h3>
-                  <p className="fee-price mono">
-                    0.65% p.a. <small>SEBI statutory cap: 2.50% p.a.</small>
-                  </p>
-                  <ul className="fee-list">
-                    <li>Dedicated Principal Officer &amp; Monthly Reviews</li>
-                    <li>Direct Equity + Fixed-Income Yield Ladder</li>
-                    <li>CA &amp; Estate Counsel Coordination</li>
-                    <li>Quarterly Tax-Loss Harvesting &amp; Capital Gains Pack</li>
-                  </ul>
-                </article>
-              </div>
-            </div>
-          </section>
-
-          {/* =========================================================
           5B. CONTACT FORM (Exact Split Wavy UI + Closing Sweep)
           ========================================================= */}
           <ContactSection />
@@ -1124,7 +1066,6 @@ export default function App() {
             <a href="#services" onClick={(e) => { e.preventDefault(); navigateTo("home", "#services"); }}>Services</a>
             <a href="#about" onClick={(e) => { e.preventDefault(); navigateTo("home", "#about"); }}>About</a>
             <a href="#team" onClick={(e) => { e.preventDefault(); navigateTo("home", "#team"); }}>Team</a>
-            <a href="#fees" onClick={(e) => { e.preventDefault(); navigateTo("home", "#fees"); }}>Fees</a>
             <a href="#contact" onClick={(e) => { e.preventDefault(); navigateTo("home", "#contact"); }}>Book Discovery Call</a>
             <a href="#portal" onClick={(e) => { e.preventDefault(); navigateTo("portal"); }}>Client Portal</a>
           </div>
@@ -1134,7 +1075,6 @@ export default function App() {
             <a href="https://scores.sebi.gov.in" target="_blank" rel="noreferrer">SCORES 2.0 ↗</a>
             <a href="https://smartodr.in" target="_blank" rel="noreferrer">SMART ODR ↗</a>
             <a href="#foundations" onClick={(e) => { e.preventDefault(); navigateTo("home", "#foundations"); }}>Investor Charter</a>
-            <a href="#fees" onClick={(e) => { e.preventDefault(); navigateTo("home", "#fees"); }}>MITC &amp; Fee Cap</a>
             <a href="#faq" onClick={(e) => { e.preventDefault(); navigateTo("home", "#faq"); }}>FAQ</a>
           </div>
 

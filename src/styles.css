@@ -3958,17 +3958,19 @@ body {
 }
 
 .about-converge-copy h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.2vw, 2.85rem);
-  font-weight: 500;
-  line-height: 1.09;
-  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #141414;
   margin-bottom: 18px;
 }
 
 .about-converge-copy h2 em {
   color: var(--forest);
-  font-style: italic;
+  font-style: normal;
+  font-weight: 700;
 }
 
 .about-inline-lead {
