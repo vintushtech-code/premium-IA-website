@@ -396,22 +396,28 @@ export default function App() {
           0.55
         );
 
-      // 4C. Team Curved Line Scroll-Draw Animation (Left → Right on scroll)
-      const teamPath = document.querySelector("#teamCurvePath");
-      if (teamPath) {
-        const pathLen = teamPath.getTotalLength();
-        gsap.set(teamPath, {
-          strokeDasharray: pathLen,
-          strokeDashoffset: pathLen,
+      // 4C. Team Section — Pinned Wavy Line Drawing Left → Right (OVER → UNDER → OVER)
+      const teamBack = document.querySelector("#teamCurveBack");
+      const teamFront = document.querySelector("#teamCurveFront");
+      if (teamBack && teamFront) {
+        const len = teamFront.getTotalLength();
+        gsap.set([teamBack, teamFront], {
+          strokeDasharray: len,
+          strokeDashoffset: len,
         });
-        gsap.to(teamPath, {
+        gsap.to([teamBack, teamFront], {
           strokeDashoffset: 0,
           ease: "none",
           scrollTrigger: {
             trigger: "#team",
-            start: "top 86%",
-            end: "bottom 42%",
-            scrub: 1.2,
+            start: "top top",
+            end: "+=1400",
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            refreshPriority: 2,
+            scrub: 0.7,
           },
         });
       }
@@ -425,7 +431,7 @@ export default function App() {
         pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
-        refreshPriority: 2,
+        refreshPriority: 3,
         scrub: 0.6,
         onUpdate: (self) => {
           setTestimonialProgress(self.progress);
@@ -968,28 +974,28 @@ export default function App() {
             </div>
 
             <div className="team-stage">
-              {/* Continuous organic looping SVG line drawing LEFT → RIGHT on scroll */}
+              {/* BACK wavy SVG (sits behind Member 2) */}
               <svg
-                className="team-curve-svg"
+                className="team-curve-svg team-curve-back"
                 viewBox="0 0 1440 420"
                 fill="none"
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
                 <path
-                  id="teamCurvePath"
-                  d="M-40 278 C140 318, 250 326, 330 245 C405 170, 385 68, 468 78 C550 88, 520 205, 595 224 C670 242, 745 202, 860 220 C990 240, 1110 262, 1265 236 C1355 222, 1420 206, 1490 218"
+                  id="teamCurveBack"
+                  d="M-60 220 Q110 115 280 220 T620 220 T960 220 T1300 220 T1560 220"
                   stroke="#9A5B13"
-                  strokeWidth="2.6"
+                  strokeWidth="3.2"
                   strokeLinecap="round"
-                  opacity="0.78"
+                  opacity="0.72"
                 />
               </svg>
 
               <div className="team-cards-row">
-                {TEAM_MEMBERS.map((member) => (
+                {TEAM_MEMBERS.map((member, idx) => (
                   <article
-                    className="team-member-item"
+                    className={`team-member-item ${idx === 1 ? "team-member-above" : "team-member-under"}`}
                     key={member.id}
                     style={{
                       "--card-rotate": member.rotate,
@@ -1006,6 +1012,24 @@ export default function App() {
                   </article>
                 ))}
               </div>
+
+              {/* FRONT wavy SVG (overlaps Members 1 & 3, goes BEHIND Member 2) */}
+              <svg
+                className="team-curve-svg team-curve-front"
+                viewBox="0 0 1440 420"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  id="teamCurveFront"
+                  d="M-60 220 Q110 115 280 220 T620 220 T960 220 T1300 220 T1560 220"
+                  stroke="#9A5B13"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                  opacity="0.92"
+                />
+              </svg>
             </div>
           </section>
 
@@ -1067,25 +1091,79 @@ export default function App() {
       )}
 
       {/* =========================================================
-          STATUTORY FOOTER
+          STATUTORY & BRAND FOOTER
           ========================================================= */}
       <footer className="site-footer" id="compliance">
-        <div className="footer-inner">
-          <div className="footer-brand">
-            <strong>Vintustack Demo IA</strong>
-            <span className="mono">SEBI Reg. No.: INA000019482 • BASL ID: BASL-2184</span>
-            <p>Suite 402, Maker Maxity, 4th North Avenue, Bandra Kurla Complex, Mumbai — 400051</p>
+        <div className="footer-grid">
+          <div className="footer-brand-col">
+            <a
+              href="#hero"
+              className="footer-brand-lockup"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("home");
+              }}
+            >
+              <img src="/assets/vintustack-logo.png" alt="Vintustack Demo IA" className="vt-logo-img" />
+              <div>
+                <strong>Vintustack Demo IA</strong>
+                <span className="mono">Fee-Only Fiduciary Sample</span>
+              </div>
+            </a>
+            <p className="footer-address">
+              Suite 402, Maker Maxity, 4th North Avenue, Bandra Kurla Complex, Mumbai — 400051
+            </p>
+            <p className="footer-reg mono">
+              SEBI Reg.: INA000019482 • BASL ID: BASL-2184
+            </p>
           </div>
-          <div className="footer-links">
+
+          <div className="footer-col">
+            <h4 className="mono">Navigation</h4>
+            <a href="#hero" onClick={(e) => { e.preventDefault(); navigateTo("home"); }}>Home</a>
+            <a href="#services" onClick={(e) => { e.preventDefault(); navigateTo("home", "#services"); }}>Services</a>
+            <a href="#about" onClick={(e) => { e.preventDefault(); navigateTo("home", "#about"); }}>About</a>
+            <a href="#team" onClick={(e) => { e.preventDefault(); navigateTo("home", "#team"); }}>Team</a>
+            <a href="#fees" onClick={(e) => { e.preventDefault(); navigateTo("home", "#fees"); }}>Fees</a>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); navigateTo("home", "#contact"); }}>Book Discovery Call</a>
+            <a href="#portal" onClick={(e) => { e.preventDefault(); navigateTo("portal"); }}>Client Portal</a>
+          </div>
+
+          <div className="footer-col">
+            <h4 className="mono">Compliance</h4>
             <a href="https://scores.sebi.gov.in" target="_blank" rel="noreferrer">SCORES 2.0 ↗</a>
             <a href="https://smartodr.in" target="_blank" rel="noreferrer">SMART ODR ↗</a>
-            <a href="#foundations">Investor Charter</a>
-            <a href="#fees">MITC &amp; Fee Cap</a>
+            <a href="#foundations" onClick={(e) => { e.preventDefault(); navigateTo("home", "#foundations"); }}>Investor Charter</a>
+            <a href="#fees" onClick={(e) => { e.preventDefault(); navigateTo("home", "#fees"); }}>MITC &amp; Fee Cap</a>
+            <a href="#faq" onClick={(e) => { e.preventDefault(); navigateTo("home", "#faq"); }}>FAQ</a>
+          </div>
+
+          <div className="footer-col">
+            <h4 className="mono">Crafted By Vintus Tech</h4>
+            <p className="footer-studio-copy">
+              This interactive Investment Adviser website is a sample crafted by Vintus Tech.
+            </p>
+            <a href="https://vintushtech.com/" target="_blank" rel="noreferrer" className="footer-vintus-cta">
+              Visit vintushtech.com ↗
+            </a>
+            <div className="footer-vintus-sublinks">
+              <a href="https://vintushtech.com/#services" target="_blank" rel="noreferrer">Web Solutions ↗</a>
+              <a href="https://vintushtech.com/#contact" target="_blank" rel="noreferrer">Start a Project ↗</a>
+            </div>
           </div>
         </div>
-        <p className="footer-note">
-          Investments in securities market are subject to market risks. Read all related documents carefully before investing. Registration granted by SEBI, membership of BASL, and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.
-        </p>
+
+        <div className="footer-bottom">
+          <p className="footer-note">
+            Investments in securities market are subject to market risks. Read all related documents carefully before investing. Registration granted by SEBI, membership of BASL, and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.
+          </p>
+          <p className="footer-credit mono">
+            Created as a sample by{" "}
+            <a href="https://vintushtech.com/" target="_blank" rel="noreferrer">
+              Vintus Tech ↗
+            </a>
+          </p>
+        </div>
       </footer>
     </div>
   );
