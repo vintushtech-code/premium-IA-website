@@ -353,46 +353,52 @@ export default function App() {
         }
       );
 
-      // 4B. Smooth Editorial About Curtain Reveal & Stagger (reverses cleanly on scroll up)
+      // 4B. Smooth Editorial About Scroll Reveal (reaches 100% crisp visibility quickly!)
       const aboutTl = gsap.timeline({
         scrollTrigger: {
           trigger: "#about",
-          start: "top 86%",
-          end: "center 48%",
-          scrub: 0.9,
+          start: "top 88%",
+          end: "top 26%",
+          scrub: 0.65,
         },
       });
 
       aboutTl
         .fromTo(
           ".about-ed-header > *",
-          { y: 28, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.1, ease: "power2.out" },
+          { y: 26, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.08, ease: "power2.out" },
           0
         )
         .fromTo(
           ".about-ed-photo-wrap",
           { clipPath: "inset(0% 100% 0% 0% round 22px)" },
-          { clipPath: "inset(0% 0% 0% 0% round 22px)", ease: "power2.inOut" },
-          0.08
+          { clipPath: "inset(0% 0% 0% 0% round 22px)", ease: "power2.out" },
+          0.05
         )
         .fromTo(
           ".about-ed-photo-wrap img",
-          { scale: 1.09 },
+          { scale: 1.08 },
           { scale: 1, ease: "power2.out" },
-          0.08
+          0.05
+        )
+        .fromTo(
+          ".about-ed-quote, .about-ed-metrics > div",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.06, ease: "power2.out" },
+          0.12
         )
         .fromTo(
           ".about-ed-pillar",
-          { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.12, ease: "power2.out" },
-          0.18
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.1, ease: "power2.out" },
+          0.14
         )
         .fromTo(
           ".about-ed-meta-row",
           { y: 18, opacity: 0 },
           { y: 0, opacity: 1, ease: "power2.out" },
-          0.32
+          0.28
         );
 
       // 4C. Team Section — Pinned Wavy Line Drawing Left → Right (OVER → UNDER → OVER)
@@ -738,37 +744,59 @@ export default function App() {
                     <span>Maker Maxity • Bandra Kurla Complex, Mumbai</span>
                     <span>19.0653° N</span>
                   </div>
+
+                  <blockquote className="about-ed-quote">
+                    &ldquo;Good financial advice should feel quiet, documented, and unmistakably aligned with your family&rsquo;s balance sheet.&rdquo;
+                  </blockquote>
+
+                  <div className="about-ed-metrics">
+                    <div>
+                      <strong className="mono">0%</strong>
+                      <span>Product Commissions</span>
+                    </div>
+                    <div>
+                      <strong className="mono">100%</strong>
+                      <span>Direct-Plan Core</span>
+                    </div>
+                    <div>
+                      <strong className="mono">21 Days</strong>
+                      <span>Max Grievance SLA</span>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="about-ed-pillars">
                   <article className="about-ed-pillar">
-                    <span className="about-ed-num mono">01</span>
-                    <div>
-                      <h3>Zero-Commission Advice</h3>
-                      <p>
-                        We recommend 100% Direct-Plan mutual funds and never accept distributor trails, kickbacks, or referral fees.
-                      </p>
+                    <div className="about-ed-pillar-top">
+                      <span className="about-ed-num mono">01</span>
+                      <span className="about-ed-tag mono">SEBI Regulated</span>
                     </div>
+                    <h3>Zero-Commission Fiduciary Duty</h3>
+                    <p>
+                      We recommend 100% Direct-Plan mutual funds and never accept distributor trails, insurance kickbacks, or soft-dollar referral fees from any AMC.
+                    </p>
                   </article>
 
                   <article className="about-ed-pillar">
-                    <span className="about-ed-num mono">02</span>
-                    <div>
-                      <h3>Written Investment Policy</h3>
-                      <p>
-                        Every family receives a binding IPS documenting asset allocation bands, rebalancing rules, and tax-harvested exits.
-                      </p>
+                    <div className="about-ed-pillar-top">
+                      <span className="about-ed-num mono">02</span>
+                      <span className="about-ed-tag mono">Written IPS</span>
                     </div>
+                    <h3>Documented Strategy &amp; Tax Discipline</h3>
+                    <p>
+                      Every household receives a binding Investment Policy Statement defining asset allocation bands, rebalancing triggers, and annual ₹1.25L LTCG harvesting.
+                    </p>
                   </article>
 
                   <article className="about-ed-pillar">
-                    <span className="about-ed-num mono">03</span>
-                    <div>
-                      <h3>Direct Custody &amp; Transparency</h3>
-                      <p>
-                        Capital always stays in your own demat and AMC folios. Our mandate is purely advisory—never custody or execution.
-                      </p>
+                    <div className="about-ed-pillar-top">
+                      <span className="about-ed-num mono">03</span>
+                      <span className="about-ed-tag mono">Your Own Demat</span>
                     </div>
+                    <h3>Direct Custody &amp; Complete Clarity</h3>
+                    <p>
+                      Your capital always remains inside your own bank, demat, and AMC folios. Our mandate is strictly advisory—never custody, lock-ins, or hidden execution.
+                    </p>
                   </article>
 
                   <div className="about-ed-meta-row mono">
@@ -781,8 +809,8 @@ export default function App() {
                       <strong>BASL-2184</strong>
                     </div>
                     <div>
-                      <small>Grievance SLA</small>
-                      <strong>21 Days Max</strong>
+                      <small>Practice Model</small>
+                      <strong>Fee-Only IA</strong>
                     </div>
                   </div>
                 </div>
