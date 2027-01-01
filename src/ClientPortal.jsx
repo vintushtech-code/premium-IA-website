@@ -398,7 +398,7 @@ const NAV_TABS = [
 const formatInr = (num) => `₹${Math.round(num).toLocaleString("en-IN")}`;
 
 export default function ClientPortal({ onExit }) {
-  const [authed, setAuthed] = useState(false);
+  const [authed, setAuthed] = useState(true);
   const [authMode, setAuthMode] = useState("login");
   const [activeTab, setActiveTab] = useState("overview");
   const [sidebarOpen, setSidebarOpen] = useState(false);

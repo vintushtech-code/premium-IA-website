@@ -353,47 +353,46 @@ export default function App() {
         }
       );
 
-      // 4B. Premium About Split-to-Unified Converge Animation (Scroll-down merges, scroll-up separates back!)
+      // 4B. Smooth Editorial About Curtain Reveal & Stagger (reverses cleanly on scroll up)
       const aboutTl = gsap.timeline({
         scrollTrigger: {
           trigger: "#about",
-          start: "top 92%",
-          end: "center 52%",
-          scrub: 1.1,
+          start: "top 86%",
+          end: "center 48%",
+          scrub: 0.9,
         },
       });
 
       aboutTl
         .fromTo(
-          ".about-converge-media",
-          { x: -120, rotate: -1.4, opacity: 0.2 },
-          { x: 0, rotate: 0, opacity: 1, ease: "power2.out" },
+          ".about-ed-header > *",
+          { y: 28, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.1, ease: "power2.out" },
           0
         )
         .fromTo(
-          ".about-converge-copy",
-          { x: 120, rotate: 1.4, opacity: 0.2 },
-          { x: 0, rotate: 0, opacity: 1, ease: "power2.out" },
-          0
+          ".about-ed-photo-wrap",
+          { clipPath: "inset(0% 100% 0% 0% round 22px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 22px)", ease: "power2.inOut" },
+          0.08
         )
         .fromTo(
-          ".about-unified-card",
-          {
-            boxShadow: "0 0 0 rgba(9, 40, 41, 0)",
-            borderColor: "rgba(206, 196, 181, 0)",
-          },
-          {
-            boxShadow: "0 26px 70px rgba(9, 40, 41, 0.08)",
-            borderColor: "rgba(206, 196, 181, 0.7)",
-            ease: "power2.out",
-          },
-          0.4
+          ".about-ed-photo-wrap img",
+          { scale: 1.09 },
+          { scale: 1, ease: "power2.out" },
+          0.08
         )
         .fromTo(
-          ".about-seam-line",
-          { scaleY: 0, opacity: 0 },
-          { scaleY: 1, opacity: 1, ease: "power2.out" },
-          0.55
+          ".about-ed-pillar",
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.12, ease: "power2.out" },
+          0.18
+        )
+        .fromTo(
+          ".about-ed-meta-row",
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, ease: "power2.out" },
+          0.32
         );
 
       // 4C. Team Section — Pinned Wavy Line Drawing Left → Right (OVER → UNDER → OVER)
@@ -712,57 +711,73 @@ export default function App() {
           </section>
 
           {/* =========================================================
-          2C. PREMIUM INLINE ABOUT SECTION (Left + Right Converge into One)
+          2C. EDITORIAL ABOUT SECTION (Curtain Reveal + Structured Pillars)
           ========================================================= */}
-          <section className="about-inline-section" id="about">
-            <div className="about-inline-inner">
-              <div className="about-top-kicker mono">
-                <span>02 — Our Firm</span>
-                <span>Independent Fiduciary Practice</span>
+          <section className="about-ed-section" id="about">
+            <div className="about-ed-inner">
+              <div className="about-ed-header">
+                <div>
+                  <p className="about-ed-eyebrow mono">About Vintustack Demo IA</p>
+                  <h2>
+                    Built for clarity.
+                    <br />
+                    Bound by fiduciary law.
+                  </h2>
+                </div>
+                <p className="about-ed-lead">
+                  An independent, fee-only Investment Adviser practice structured for families who prefer transparent written strategy over commission-driven product sales.
+                </p>
               </div>
 
-              <div className="about-unified-card">
-                {/* LEFT HALF: Clean Architectural Image (Zero Overlapping Text!) */}
-                <div className="about-converge-media">
-                  <div className="about-photo-box">
+              <div className="about-ed-grid">
+                <div className="about-ed-media">
+                  <div className="about-ed-photo-wrap">
                     <img src="/assets/hero-hq.jpg" alt="Vintustack Demo IA Mumbai BKC advisory office" />
                   </div>
-                  <div className="about-media-footer mono">
+                  <div className="about-ed-caption mono">
                     <span>Maker Maxity • Bandra Kurla Complex, Mumbai</span>
                     <span>19.0653° N</span>
                   </div>
                 </div>
 
-                {/* Vertical Hairline Seam appearing as halves lock together */}
-                <div className="about-seam-line" aria-hidden="true" />
-
-                {/* RIGHT HALF: Editorial Content sliding from the Right */}
-                <div className="about-converge-copy">
-                  <p className="eyebrow mono">About Vintustack Demo IA</p>
-                  <h2>
-                    Built on <em>CFA Institute ethics</em> and SEBI fiduciary law.
-                  </h2>
-                  <p className="about-inline-lead">
-                    Vintustack Demo IA is an independent, fee-only Investment Adviser designed for families who value calm, written strategy over commission-driven product sales.
-                  </p>
-
-                  <div className="about-pledge-band">
-                    <div className="about-pledge-head">
-                      <span className="mono">Zero-Commission Fiduciary Pledge</span>
-                      <span className="mono about-pledge-badge">0% Trail</span>
+                <div className="about-ed-pillars">
+                  <article className="about-ed-pillar">
+                    <span className="about-ed-num mono">01</span>
+                    <div>
+                      <h3>Zero-Commission Advice</h3>
+                      <p>
+                        We recommend 100% Direct-Plan mutual funds and never accept distributor trails, kickbacks, or referral fees.
+                      </p>
                     </div>
-                    <p>
-                      We never hold client funds, never accept distributor kickbacks, and recommend 100% Direct-Plan mutual funds backed by a binding Investment Policy Statement.
-                    </p>
-                  </div>
+                  </article>
 
-                  <div className="about-stat-strip mono">
+                  <article className="about-ed-pillar">
+                    <span className="about-ed-num mono">02</span>
+                    <div>
+                      <h3>Written Investment Policy</h3>
+                      <p>
+                        Every family receives a binding IPS documenting asset allocation bands, rebalancing rules, and tax-harvested exits.
+                      </p>
+                    </div>
+                  </article>
+
+                  <article className="about-ed-pillar">
+                    <span className="about-ed-num mono">03</span>
+                    <div>
+                      <h3>Direct Custody &amp; Transparency</h3>
+                      <p>
+                        Capital always stays in your own demat and AMC folios. Our mandate is purely advisory—never custody or execution.
+                      </p>
+                    </div>
+                  </article>
+
+                  <div className="about-ed-meta-row mono">
                     <div>
                       <small>SEBI Reg.</small>
                       <strong>INA000019482</strong>
                     </div>
                     <div>
-                      <small>BASL Membership</small>
+                      <small>BASL ID</small>
                       <strong>BASL-2184</strong>
                     </div>
                     <div>
@@ -1033,7 +1048,7 @@ export default function App() {
       )}
 
       {/* =========================================================
-          STATUTORY & BRAND FOOTER
+          NAVBAR-MATCHED STRUCTURED FOOTER (Demo | Vintustack Contact)
           ========================================================= */}
       <footer className="site-footer" id="compliance">
         <div className="footer-grid">
@@ -1049,7 +1064,7 @@ export default function App() {
               <img src="/assets/vintustack-logo.png" alt="Vintustack Demo IA" className="vt-logo-img" />
               <div>
                 <strong>Vintustack Demo IA</strong>
-                <span className="mono">Fee-Only Fiduciary Sample</span>
+                <span className="mono">Fee-Only Advisory Sample</span>
               </div>
             </a>
             <p className="footer-address">
@@ -1061,34 +1076,28 @@ export default function App() {
           </div>
 
           <div className="footer-col">
-            <h4 className="mono">Navigation</h4>
+            <h4 className="mono">Demo Navigation</h4>
             <a href="#hero" onClick={(e) => { e.preventDefault(); navigateTo("home"); }}>Home</a>
-            <a href="#services" onClick={(e) => { e.preventDefault(); navigateTo("home", "#services"); }}>Services</a>
-            <a href="#about" onClick={(e) => { e.preventDefault(); navigateTo("home", "#about"); }}>About</a>
-            <a href="#team" onClick={(e) => { e.preventDefault(); navigateTo("home", "#team"); }}>Team</a>
-            <a href="#contact" onClick={(e) => { e.preventDefault(); navigateTo("home", "#contact"); }}>Book Discovery Call</a>
-            <a href="#portal" onClick={(e) => { e.preventDefault(); navigateTo("portal"); }}>Client Portal</a>
-          </div>
-
-          <div className="footer-col">
-            <h4 className="mono">Compliance</h4>
-            <a href="https://scores.sebi.gov.in" target="_blank" rel="noreferrer">SCORES 2.0 ↗</a>
-            <a href="https://smartodr.in" target="_blank" rel="noreferrer">SMART ODR ↗</a>
-            <a href="#foundations" onClick={(e) => { e.preventDefault(); navigateTo("home", "#foundations"); }}>Investor Charter</a>
+            <a href="#services" onClick={(e) => { e.preventDefault(); navigateTo("home", "#services"); }}>Advisory Services</a>
+            <a href="#about" onClick={(e) => { e.preventDefault(); navigateTo("home", "#about"); }}>About the Firm</a>
+            <a href="#team" onClick={(e) => { e.preventDefault(); navigateTo("home", "#team"); }}>Advisory Team</a>
             <a href="#faq" onClick={(e) => { e.preventDefault(); navigateTo("home", "#faq"); }}>FAQ</a>
+            <a href="#portal" onClick={(e) => { e.preventDefault(); navigateTo("portal"); }}>Client Portal →</a>
           </div>
 
           <div className="footer-col">
-            <h4 className="mono">Crafted By Vintus Tech</h4>
+            <h4 className="mono">Vintustack Contact</h4>
             <p className="footer-studio-copy">
-              This interactive Investment Adviser website is a sample crafted by Vintus Tech.
+              Sample Investment Adviser website designed &amp; engineered by Vintus Tech.
             </p>
-            <a href="https://vintushtech.com/" target="_blank" rel="noreferrer" className="footer-vintus-cta">
-              Visit vintushtech.com ↗
+            <a href="https://vintushtech.com/" target="_blank" rel="noreferrer" className="btn-pill footer-cta-pill">
+              Contact Vintus Tech <span aria-hidden="true">↗</span>
             </a>
             <div className="footer-vintus-sublinks">
-              <a href="https://vintushtech.com/#services" target="_blank" rel="noreferrer">Web Solutions ↗</a>
-              <a href="https://vintushtech.com/#contact" target="_blank" rel="noreferrer">Start a Project ↗</a>
+              <a href="https://vintushtech.com/" target="_blank" rel="noreferrer">vintushtech.com ↗</a>
+              <a href="https://vintushtech.com/#services" target="_blank" rel="noreferrer">Services ↗</a>
+              <a href="https://scores.sebi.gov.in" target="_blank" rel="noreferrer">SCORES 2.0 ↗</a>
+              <a href="https://smartodr.in" target="_blank" rel="noreferrer">SMART ODR ↗</a>
             </div>
           </div>
         </div>
@@ -1098,7 +1107,7 @@ export default function App() {
             Investments in securities market are subject to market risks. Read all related documents carefully before investing. Registration granted by SEBI, membership of BASL, and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.
           </p>
           <p className="footer-credit mono">
-            Created as a sample by{" "}
+            Built as a sample by{" "}
             <a href="https://vintushtech.com/" target="_blank" rel="noreferrer">
               Vintus Tech ↗
             </a>
