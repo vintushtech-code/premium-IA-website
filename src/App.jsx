@@ -1,8 +1,50 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import FaqSection from "./FaqSection.jsx";
+import ContactSection from "./ContactSection.jsx";
+import ClientPortal from "./ClientPortal.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const TEAM_MEMBERS = [
+  {
+    id: "raghavendra",
+    name: "Raghavendra Kulkarni",
+    role: "Principal Officer & Founder • CFA, CFP",
+    image: "/assets/mandate-planning.jpg",
+    bg: "#D7CDEA",
+    rotate: "-2.8deg",
+    offsetY: "18px",
+  },
+  {
+    id: "meera",
+    name: "Meera Deshmukh",
+    role: "Compliance & Grievance Officer • ACS",
+    image: "/assets/mandate-transition.jpg",
+    bg: "#F2C6BA",
+    rotate: "2.4deg",
+    offsetY: "-10px",
+  },
+  {
+    id: "vikram",
+    name: "Vikramaditya Rao",
+    role: "Quantitative Research Director • FRM",
+    image: "/assets/mandate-retirement.jpg",
+    bg: "#CBE3DF",
+    rotate: "-2.2deg",
+    offsetY: "14px",
+  },
+  {
+    id: "ananya",
+    name: "Ananya Iyer",
+    role: "NRI & Cross-Border Desk Lead • CA",
+    image: "/assets/mandate-nri.jpg",
+    bg: "#F0E0BF",
+    rotate: "2.1deg",
+    offsetY: "-4px",
+  },
+];
 
 const MANDATES = [
   {
@@ -130,7 +172,7 @@ const TESTIMONIALS = [
     id: "rao",
     headline: "RNOR window planned with zero tax surprises",
     quote:
-      "“Returning from Singapore felt daunting until Kosh sequenced our NRE, NRO, and PFIC-safe India allocations calmly.”",
+      "“Returning from Singapore felt daunting until VintusTech sequenced our NRE, NRO, and PFIC-safe India allocations calmly.”",
     name: "Vikramaditya Rao",
     role: "Returning NRI • Hyderabad",
     image: "/assets/mandate-nri.jpg",
@@ -152,6 +194,20 @@ export default function App() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [testimonialProgress, setTestimonialProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const [page, setPage] = useState("home");
+
+  const navigateTo = (targetPage, hash) => {
+    setPage(targetPage);
+    if (hash) {
+      setTimeout(() => {
+        const el = document.querySelector(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 56);
@@ -160,6 +216,7 @@ export default function App() {
   }, []);
 
   useLayoutEffect(() => {
+    if (page !== "home") return;
     const ctx = gsap.context(() => {
       // Strictly hide "Trust" & hero UI until the home image finishes expanding
       gsap.set("#heroMaskedWord", { y: 260, opacity: 0 });
@@ -308,12 +365,59 @@ export default function App() {
         }
       );
 
+      // 4B. Premium About Split-to-Unified Converge Animation
+      const aboutTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#about",
+          start: "top 90%",
+          end: "center 52%",
+          scrub: 1.2,
+        },
+      });
+
+      aboutTl
+        .fromTo(
+          ".about-converge-media",
+          { x: -130, rotate: -1.6, opacity: 0.15, borderRadius: "28px" },
+          { x: 0, rotate: 0, opacity: 1, borderRadius: "0px", ease: "power2.out" },
+          0
+        )
+        .fromTo(
+          ".about-converge-copy",
+          { x: 130, rotate: 1.6, opacity: 0.15, borderRadius: "28px" },
+          { x: 0, rotate: 0, opacity: 1, borderRadius: "0px", ease: "power2.out" },
+          0
+        )
+        .fromTo(
+          ".about-unified-card",
+          {
+            boxShadow: "0 0 0 rgba(9, 40, 41, 0)",
+            borderColor: "rgba(226, 219, 208, 0)",
+          },
+          {
+            boxShadow: "0 34px 90px rgba(9, 40, 41, 0.11)",
+            borderColor: "rgba(206, 196, 181, 0.75)",
+            ease: "power2.out",
+          },
+          0.35
+        )
+        .fromTo(
+          ".about-seam-line",
+          { scaleY: 0, opacity: 0 },
+          { scaleY: 1, opacity: 1, ease: "power2.out" },
+          0.55
+        );
+
       // 5. Scroll-Triggered Horizontal Expanding Testimonials Carousel
       ScrollTrigger.create({
         trigger: "#testimonials",
         start: "top top",
         end: "+=2600",
         pin: true,
+        pinSpacing: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        refreshPriority: 2,
         scrub: 0.6,
         onUpdate: (self) => {
           setTestimonialProgress(self.progress);
@@ -338,13 +442,30 @@ export default function App() {
         },
       });
 
-      return () => window.removeEventListener("mousemove", onMouseMove);
+      // Sort & refresh all ScrollTriggers in strict top-to-bottom DOM order so pinned
+      // #testimonials and #faq spacers never overlap or miscalculate offsets.
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+      const refreshTimer = setTimeout(() => {
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
+      }, 250);
+
+      return () => {
+        clearTimeout(refreshTimer);
+        window.removeEventListener("mousemove", onMouseMove);
+      };
     }, rootRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [page]);
 
   const activeMandate = MANDATES[activeIndex];
+
+  // Full-screen Client Portal shell (uses its own dark forest sidebar & top bar)
+  if (page === "portal") {
+    return <ClientPortal onExit={() => navigateTo("home")} />;
+  }
 
   return (
     <div ref={rootRef}>
@@ -372,370 +493,581 @@ export default function App() {
       {/* =========================================================
           MINIMALIST FLOATING HEADER
           ========================================================= */}
-      <header className={`site-header ${scrolled ? "scrolled" : ""}`} id="siteHeader">
+      <header className={`site-header ${scrolled || page !== "home" ? "scrolled" : ""}`} id="siteHeader">
         <div className="header-inner">
-          <a href="#hero" className="brand">
-            <span className="brand-mark">K</span>
-            <span className="brand-name">Kosh Fiduciary</span>
+          <a
+            href="#hero"
+            className="brand"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo("home");
+            }}
+          >
+            <span className="vt-logo-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 5L10.5 19H13.5L20 5H16.6L12 15.2L7.4 5H4Z" fill="#F7F5F0" />
+                <circle cx="12" cy="6.2" r="2" fill="#E8C089" />
+              </svg>
+            </span>
+            <span className="brand-name">VintusTech</span>
           </a>
 
           <nav className="header-nav" aria-label="Primary">
-            <a href="#foundations">Architecture</a>
-            <a href="#mandates">Advisory</a>
-            <a href="#fees">Fees</a>
-            <a href="#services">Services</a>
-            <a href="#compliance">SEBI Compliance</a>
+            <a
+              href="#hero"
+              className="active"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("home");
+              }}
+            >
+              Home
+            </a>
+            <a
+              href="#services"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("home", "#services");
+              }}
+            >
+              Services
+            </a>
+            <a
+              href="#about"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("home", "#about");
+              }}
+            >
+              About
+            </a>
+            <a
+              href="#team"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("home", "#team");
+              }}
+            >
+              Team
+            </a>
+            <a
+              href="#portal"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("portal");
+              }}
+            >
+              Client Portal
+            </a>
           </nav>
 
-          <a href="#fees" className="btn-pill">
+          <a
+            href="#contact"
+            className="btn-pill"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo("home", "#contact");
+            }}
+          >
             Book Discovery Call <span aria-hidden="true">→</span>
           </a>
         </div>
       </header>
 
-      {/* =========================================================
+      {page === "home" && (
+        <>
+
+          {/* =========================================================
           1. OPENING EXPAND & 3D DEPTH-MASKED ARCHITECTURAL HERO
           ========================================================= */}
-      <section className="hero-section" id="hero">
-        <div className="hero-expand-frame" id="heroFrame">
-          {/* Layer 1: Full Golden-Hour Architectural Photo */}
-          <img
-            src="/assets/hero-pavilion.jpg"
-            alt="Kosh Fiduciary Private Wealth Pavilion"
-            className="hero-layer hero-bg"
-            id="heroBgImg"
-          />
+          <section className="hero-section" id="hero">
+            <div className="hero-expand-frame" id="heroFrame">
+              {/* Layer 1: Full Golden-Hour Architectural Photo */}
+              <img
+                src="/assets/hero-pavilion.jpg"
+                alt="VintusTech Private Wealth Pavilion"
+                className="hero-layer hero-bg"
+                id="heroBgImg"
+              />
 
-          {/* Layer 2: 3D Masked Typography ("Trust" tucks cleanly BEHIND the building's horizontal roofline!) */}
-          <div className="hero-title-wrap">
-            <div className="hero-kicker-row" id="heroUpperStack">
-              <span className="hero-side-note mono">SEBI Reg. INA000019482</span>
-              <p className="hero-upper-line">
-                Independent <em>fee-only</em> wealth
-              </p>
-              <span className="hero-side-note mono">BASL-2184 • Zero Commission</span>
+              {/* Layer 2: 3D Masked Typography ("Trust" tucks cleanly BEHIND the building's horizontal roofline!) */}
+              <div className="hero-title-wrap">
+                <div className="hero-kicker-row" id="heroUpperStack">
+                  <span className="hero-side-note mono">SEBI Reg. INA000019482</span>
+                  <p className="hero-upper-line">
+                    Independent <em>fee-only</em> wealth
+                  </p>
+                  <span className="hero-side-note mono">BASL-2184 • Zero Commission</span>
+                </div>
+                <h1 className="hero-masked-word" id="heroMaskedWord">
+                  Trust
+                </h1>
+              </div>
+
+              {/* Layer 3: Building Foreground Mask (transparent sky -> hides lower half of "Trust" behind roofline) */}
+              <img
+                src="/assets/hero-pavilion-fg.png"
+                alt=""
+                aria-hidden="true"
+                className="hero-layer hero-fg"
+                id="heroFgImg"
+              />
+
+              {/* Soft bottom gradient for crisp lawn typography */}
+              <div className="hero-lawn-scrim" />
+
+              {/* Floating pill CTA sitting right above the roofline */}
+              <div className="hero-cta-floating" id="heroCtaFloat">
+                <a href="#services" className="btn-pill">
+                  Commission Audit <span aria-hidden="true">→</span>
+                </a>
+              </div>
+
+              {/* Bottom Corner Proof & Scroll Cue */}
+              <div className="hero-bottom-bar" id="heroBottomBar">
+                <div className="hero-proof">
+                  <div className="proof-item">
+                    <strong>0%</strong>
+                    <span>Product Commissions or Kickbacks</span>
+                  </div>
+                  <div className="proof-item">
+                    <strong>₹1,51,000</strong>
+                    <span>SEBI Fixed-Fee Statutory Cap / Yr</span>
+                  </div>
+                  <div className="proof-item">
+                    <strong>21 Days</strong>
+                    <span>Max SEBI Grievance SLA</span>
+                  </div>
+                </div>
+                <a href="#foundations" className="hero-explore mono">
+                  Explore 30-day plan <span aria-hidden="true">↓</span>
+                </a>
+              </div>
             </div>
-            <h1 className="hero-masked-word" id="heroMaskedWord">
-              Trust
-            </h1>
-          </div>
+          </section>
 
-          {/* Layer 3: Building Foreground Mask (transparent sky -> hides lower half of "Trust" behind roofline) */}
-          <img
-            src="/assets/hero-pavilion-fg.png"
-            alt=""
-            aria-hidden="true"
-            className="hero-layer hero-fg"
-            id="heroFgImg"
-          />
-
-          {/* Soft bottom gradient for crisp lawn typography */}
-          <div className="hero-lawn-scrim" />
-
-          {/* Floating pill CTA sitting right above the roofline */}
-          <div className="hero-cta-floating" id="heroCtaFloat">
-            <a href="#services" className="btn-pill">
-              Commission Audit <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          {/* Bottom Corner Proof & Scroll Cue */}
-          <div className="hero-bottom-bar" id="heroBottomBar">
-            <div className="hero-proof">
-              <div className="proof-item">
-                <strong>0%</strong>
-                <span>Product Commissions or Kickbacks</span>
-              </div>
-              <div className="proof-item">
-                <strong>₹1,51,000</strong>
-                <span>SEBI Fixed-Fee Statutory Cap / Yr</span>
-              </div>
-              <div className="proof-item">
-                <strong>21 Days</strong>
-                <span>Max SEBI Grievance SLA</span>
-              </div>
-            </div>
-            <a href="#foundations" className="hero-explore mono">
-              Explore 30-day plan <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
+          {/* =========================================================
           2. SEAMLESS "STRONG FOUNDATIONS" CROSS-SECTION
           Fused directly into the hero lawn with LIVE interactive clouds!
           ========================================================= */}
-      <section className="foundations-section" id="foundations">
-        {/* Live true-alpha volumetric clouds drifting subtly across the seam */}
-        <div className="seam-clouds" id="seamClouds" aria-hidden="true">
-          <img src="/assets/cloud-mist.png" alt="" className="cloud-band cloud-band-a" id="cloudA" />
-          <img src="/assets/cloud-mist.png" alt="" className="cloud-band cloud-band-b" id="cloudB" />
-          <img src="/assets/cloud-mist.png" alt="" className="cloud-band cloud-band-c" id="cloudC" />
-        </div>
+          <section className="foundations-section" id="foundations">
+            {/* Live true-alpha volumetric clouds drifting subtly across the seam */}
+            <div className="seam-clouds" id="seamClouds" aria-hidden="true">
+              <img src="/assets/cloud-mist.png" alt="" className="cloud-band cloud-band-a" id="cloudA" />
+              <img src="/assets/cloud-mist.png" alt="" className="cloud-band cloud-band-b" id="cloudB" />
+              <img src="/assets/cloud-mist.png" alt="" className="cloud-band cloud-band-c" id="cloudC" />
+            </div>
 
-        <div className="blueprint-seamless-wrap">
-          <img
-            src="/assets/foundation-blueprint.jpg"
-            alt="Underground architectural foundation cross-section aligned directly beneath the four bronze columns of Kosh Fiduciary pavilion"
-            className="blueprint-img"
-            id="blueprintImg"
-          />
-        </div>
-      </section>
+            <div className="blueprint-seamless-wrap">
+              <img
+                src="/assets/foundation-blueprint.jpg"
+                alt="Underground architectural foundation cross-section aligned directly beneath the four bronze columns of VintusTech pavilion"
+                className="blueprint-img"
+                id="blueprintImg"
+              />
+            </div>
+          </section>
 
-      {/* =========================================================
+          {/* =========================================================
           2B. PREMIER ADVISORY SERVICES GRID (3×2 Minimal Cards)
           ========================================================= */}
-      <section className="services-section" id="services">
-        <div className="services-inner">
-          <div className="services-header">
-            <h2>
-              Explore our
-              <br />
-              Advisory Services
-            </h2>
-            <p>
-              Every engagement starts with a SEBI-compliant Risk Profile, written IPS, and Direct-Plan core—billed transparently with zero hidden commissions.
-            </p>
-          </div>
+          <section className="services-section" id="services">
+            <div className="services-inner">
+              <div className="services-header">
+                <h2>
+                  Explore our
+                  <br />
+                  Advisory Services
+                </h2>
+                <p>
+                  Every engagement starts with a SEBI-compliant Risk Profile, written IPS, and Direct-Plan core—billed transparently with zero hidden commissions.
+                </p>
+              </div>
 
-          <div className="services-grid">
-            {SERVICES_GRID.map((svc) => (
-              <article className="service-card" key={svc.id}>
-                <div className="service-img-wrap">
-                  <img src={svc.image} alt={svc.title} />
-                </div>
-                <div className="service-body">
-                  <div className="service-main-row">
-                    <div className="service-title-col">
-                      <h3>{svc.title}</h3>
-                      <span className="service-sub">{svc.subtitle}</span>
+              <div className="services-grid">
+                {SERVICES_GRID.map((svc) => (
+                  <article className="service-card" key={svc.id}>
+                    <div className="service-img-wrap">
+                      <img src={svc.image} alt={svc.title} />
                     </div>
-                    <div className="service-divider" aria-hidden="true" />
-                    <div className="service-tag-col mono">{svc.tag}</div>
+                    <div className="service-body">
+                      <div className="service-main-row">
+                        <div className="service-title-col">
+                          <h3>{svc.title}</h3>
+                          <span className="service-sub">{svc.subtitle}</span>
+                        </div>
+                        <div className="service-divider" aria-hidden="true" />
+                        <div className="service-tag-col mono">{svc.tag}</div>
+                      </div>
+                      <div className="service-meta">
+                        {svc.meta.map((item) => (
+                          <span key={item}>{item}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* =========================================================
+          2C. PREMIUM INLINE ABOUT SECTION (Left + Right Converge into One)
+          ========================================================= */}
+          <section className="about-inline-section" id="about">
+            <div className="about-inline-inner">
+              <div className="about-top-kicker mono">
+                <span>02 — Our Firm</span>
+                <span>Independent Fiduciary Practice</span>
+              </div>
+
+              <div className="about-unified-card">
+                {/* LEFT HALF: Architectural Image sliding from the Left */}
+                <div className="about-converge-media">
+                  <img src="/assets/hero-hq.jpg" alt="VintusTech Mumbai BKC advisory office" />
+                  <div className="about-media-scrim" aria-hidden="true" />
+                  <div className="about-media-top-badge mono">
+                    <span>Est. Mumbai BKC</span>
+                    <span>•</span>
+                    <span>Zero Commission</span>
                   </div>
-                  <div className="service-meta">
-                    {svc.meta.map((item) => (
-                      <span key={item}>{item}</span>
-                    ))}
+                  <div className="about-media-caption">
+                    <div>
+                      <strong>Maker Maxity Advisory Desk</strong>
+                      <span className="mono">4th North Avenue • Bandra Kurla Complex</span>
+                    </div>
+                    <em className="mono">19.0653° N</em>
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* =========================================================
+                {/* Vertical Hairline Seam appearing as halves lock together */}
+                <div className="about-seam-line" aria-hidden="true" />
+
+                {/* RIGHT HALF: Editorial Content sliding from the Right */}
+                <div className="about-converge-copy">
+                  <p className="eyebrow mono">About VintusTech</p>
+                  <h2>
+                    Built on <em>CFA Institute ethics</em> and SEBI fiduciary law.
+                  </h2>
+                  <p className="about-inline-lead">
+                    VintusTech Advisors Pvt. Ltd. is an independent, fee-only Investment Adviser designed for families who value calm, written strategy over commission-driven product sales.
+                  </p>
+
+                  <div className="about-pledge-band">
+                    <div className="about-pledge-head">
+                      <span className="mono">Zero-Commission Fiduciary Pledge</span>
+                      <span className="mono about-pledge-badge">0% Trail</span>
+                    </div>
+                    <p>
+                      We never hold client funds, never accept distributor kickbacks, and recommend 100% Direct-Plan mutual funds backed by a binding Investment Policy Statement.
+                    </p>
+                  </div>
+
+                  <div className="about-stat-strip mono">
+                    <div>
+                      <small>SEBI Reg.</small>
+                      <strong>INA000019482</strong>
+                    </div>
+                    <div>
+                      <small>BASL Membership</small>
+                      <strong>BASL-2184</strong>
+                    </div>
+                    <div>
+                      <small>Grievance SLA</small>
+                      <strong>21 Days Max</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* =========================================================
           4. INTERACTIVE "ADVISORY MANDATES" (Hover-to-Preview)
           ========================================================= */}
-      <section className="mandates-section" id="mandates">
-        <div className="mandates-inner">
-          <div className="mandates-header">
-            <div>
-              <p className="eyebrow mono">Onboarding Process</p>
-              <h2>How we work in your first 30 days.</h2>
-            </div>
-            <p>
-              Hover or select any step to preview our structured fiduciary process—from initial CAS audit to ongoing quarterly reviews.
-            </p>
-          </div>
-
-          <div className="mandates-layout">
-            {/* Left: Vertical Thumbnail Strip + Large Crossfading Preview Card */}
-            <div className="mandates-preview">
-              <div className="thumb-strip" role="tablist" aria-label="Mandate previews">
-                {MANDATES.map((m, idx) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === activeIndex}
-                    className={`thumb-btn ${idx === activeIndex ? "active" : ""}`}
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    onClick={() => setActiveIndex(idx)}
-                  >
-                    <img src={m.image} alt={m.title} />
-                  </button>
-                ))}
+          <section className="mandates-section" id="mandates">
+            <div className="mandates-inner">
+              <div className="mandates-header">
+                <div>
+                  <p className="eyebrow mono">Onboarding Process</p>
+                  <h2>How we work in your first 30 days.</h2>
+                </div>
+                <p>
+                  Hover or select any step to preview our structured fiduciary process—from initial CAS audit to ongoing quarterly reviews.
+                </p>
               </div>
 
-              <div className="preview-stage">
-                {MANDATES.map((m, idx) => (
-                  <img
-                    key={m.id}
-                    src={m.image}
-                    alt={m.title}
-                    className={`preview-img ${idx === activeIndex ? "active" : ""}`}
-                  />
-                ))}
-                <div className="preview-badge">
-                  <strong>{activeMandate.title}</strong>
-                  <span className="mono">{activeMandate.index} / 04</span>
+              <div className="mandates-layout">
+                {/* Left: Vertical Thumbnail Strip + Large Crossfading Preview Card */}
+                <div className="mandates-preview">
+                  <div className="thumb-strip" role="tablist" aria-label="Mandate previews">
+                    {MANDATES.map((m, idx) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === activeIndex}
+                        className={`thumb-btn ${idx === activeIndex ? "active" : ""}`}
+                        onMouseEnter={() => setActiveIndex(idx)}
+                        onClick={() => setActiveIndex(idx)}
+                      >
+                        <img src={m.image} alt={m.title} />
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="preview-stage">
+                    {MANDATES.map((m, idx) => (
+                      <img
+                        key={m.id}
+                        src={m.image}
+                        alt={m.title}
+                        className={`preview-img ${idx === activeIndex ? "active" : ""}`}
+                      />
+                    ))}
+                    <div className="preview-badge">
+                      <strong>{activeMandate.title}</strong>
+                      <span className="mono">{activeMandate.index} / 04</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right: Minimal Card-Style Process Steps (Matches Services UI) */}
+                <div className="mandates-list">
+                  {MANDATES.map((m, idx) => (
+                    <article
+                      key={m.id}
+                      className={`mandate-row ${idx === activeIndex ? "active" : ""}`}
+                      onMouseEnter={() => setActiveIndex(idx)}
+                      onClick={() => setActiveIndex(idx)}
+                    >
+                      <div className="mandate-row-top">
+                        <div className="mandate-row-title">
+                          <span className="mandate-index mono">STEP {m.index}</span>
+                          <h3>{m.title}</h3>
+                        </div>
+                        <div className="mandate-divider" aria-hidden="true" />
+                        <span className="mandate-status mono">{m.status}</span>
+                      </div>
+                      <div className="mandate-detail">
+                        <p>{m.summary}</p>
+                        <div className="deliverables">
+                          {m.deliverables.map((item) => (
+                            <span key={item}>{item}</span>
+                          ))}
+                        </div>
+                      </div>
+                    </article>
+                  ))}
                 </div>
               </div>
             </div>
+          </section>
 
-            {/* Right: Minimal Card-Style Process Steps (Matches Services UI) */}
-            <div className="mandates-list">
-              {MANDATES.map((m, idx) => (
-                <article
-                  key={m.id}
-                  className={`mandate-row ${idx === activeIndex ? "active" : ""}`}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onClick={() => setActiveIndex(idx)}
-                >
-                  <div className="mandate-row-top">
-                    <div className="mandate-row-title">
-                      <span className="mandate-index mono">STEP {m.index}</span>
-                      <h3>{m.title}</h3>
-                    </div>
-                    <div className="mandate-divider" aria-hidden="true" />
-                    <span className="mandate-status mono">{m.status}</span>
-                  </div>
-                  <div className="mandate-detail">
-                    <p>{m.summary}</p>
-                    <div className="deliverables">
-                      {m.deliverables.map((item) => (
-                        <span key={item}>{item}</span>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
+          {/* =========================================================
           4B. SCROLL-DRIVEN EXPANDING TESTIMONIALS (Calendly-Style)
           ========================================================= */}
-      <section className="testimonials-section" id="testimonials">
-        <div className="testimonials-inner">
-          <div className="testimonials-header">
-            <p className="testimonials-eyebrow mono">Client Stories</p>
-            <h2>
-              Real families. Real
-              <br />
-              clarity.
-            </h2>
-          </div>
+          <section className="testimonials-section" id="testimonials">
+            <div className="testimonials-inner">
+              <div className="testimonials-header">
+                <p className="testimonials-eyebrow mono">Client Stories</p>
+                <h2>
+                  Real families. Real
+                  <br />
+                  clarity.
+                </h2>
+              </div>
 
-          <div className="t-carousel" role="region" aria-label="Client testimonials">
-            {TESTIMONIALS.map((item, idx) => {
-              const dist = Math.abs(idx - activeTestimonial);
-              const isActive = idx === activeTestimonial;
-              const isNear = dist === 1;
-              const isFar = dist >= 2;
-              return (
-                <div className="t-slot" key={item.id}>
-                  {idx > 0 && <span className="t-connector" aria-hidden="true" />}
-                  <article
-                    className={`t-card ${isActive ? "active" : ""} ${isNear ? "near" : ""} ${isFar ? "far" : ""}`}
-                    onClick={() => setActiveTestimonial(idx)}
-                  >
-                    {isActive ? (
-                      <div className="t-card-active-inner">
-                        <div className="t-copy">
-                          <h3>{item.headline}</h3>
-                          <p className="t-quote">{item.quote}</p>
-                          <div className="t-badges">
-                            <span className="t-pill">{item.name}</span>
-                            <span className="t-pill">{item.role}</span>
+              <div className="t-carousel" role="region" aria-label="Client testimonials">
+                {TESTIMONIALS.map((item, idx) => {
+                  const dist = Math.abs(idx - activeTestimonial);
+                  const isActive = idx === activeTestimonial;
+                  const isNear = dist === 1;
+                  const isFar = dist >= 2;
+                  return (
+                    <div className="t-slot" key={item.id}>
+                      {idx > 0 && <span className="t-connector" aria-hidden="true" />}
+                      <article
+                        className={`t-card ${isActive ? "active" : ""} ${isNear ? "near" : ""} ${isFar ? "far" : ""}`}
+                        onClick={() => setActiveTestimonial(idx)}
+                      >
+                        {isActive ? (
+                          <div className="t-card-active-inner">
+                            <div className="t-copy">
+                              <h3>{item.headline}</h3>
+                              <p className="t-quote">{item.quote}</p>
+                              <div className="t-badges">
+                                <span className="t-pill">{item.name}</span>
+                                <span className="t-pill">{item.role}</span>
+                              </div>
+                            </div>
+                            <div className="t-media-active">
+                              <img src={item.image} alt={item.name} />
+                            </div>
                           </div>
-                        </div>
-                        <div className="t-media-active">
-                          <img src={item.image} alt={item.name} />
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="t-media-strip">
-                        <img src={item.image} alt={item.name} />
-                      </div>
-                    )}
-                  </article>
+                        ) : (
+                          <div className="t-media-strip">
+                            <img src={item.image} alt={item.name} />
+                          </div>
+                        )}
+                      </article>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="t-dots" role="tablist" aria-label="Select testimonial">
+                {TESTIMONIALS.map((item, idx) => {
+                  const isActive = idx === activeTestimonial;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`View story from ${item.name}`}
+                      className={`t-dot ${isActive ? "active" : ""}`}
+                      onClick={() => setActiveTestimonial(idx)}
+                    >
+                      {isActive && (
+                        <span
+                          className="t-dot-fill"
+                          style={{
+                            width: `${Math.min(
+                              100,
+                              Math.max(20, (testimonialProgress * TESTIMONIALS.length - idx) * 100)
+                            )}%`,
+                          }}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* =========================================================
+          4C. TEAM SECTION (Tilted Rounded Cards + Looping Curve Line)
+          ========================================================= */}
+          <section className="team-section" id="team">
+            <div className="team-inner">
+              <div className="team-header">
+                <div>
+                  <p className="team-eyebrow">Our advisory team</p>
+                  <h2>
+                    People you can trust
+                    <br />
+                    with your family wealth
+                  </h2>
                 </div>
-              );
-            })}
-          </div>
+                <a href="#contact" className="team-pill-btn">
+                  Book a discovery call <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
 
-          <div className="t-dots" role="tablist" aria-label="Select testimonial">
-            {TESTIMONIALS.map((item, idx) => {
-              const isActive = idx === activeTestimonial;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`View story from ${item.name}`}
-                  className={`t-dot ${isActive ? "active" : ""}`}
-                  onClick={() => setActiveTestimonial(idx)}
-                >
-                  {isActive && (
-                    <span
-                      className="t-dot-fill"
-                      style={{
-                        width: `${Math.min(
-                          100,
-                          Math.max(20, (testimonialProgress * TESTIMONIALS.length - idx) * 100)
-                        )}%`,
-                      }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+            <div className="team-stage">
+              {/* Continuous organic looping SVG line weaving behind the tilted cards */}
+              <svg
+                className="team-curve-svg"
+                viewBox="0 0 1440 420"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M-40 278 C140 318, 250 326, 330 245 C405 170, 385 68, 468 78 C550 88, 520 205, 595 224 C670 242, 745 202, 860 220 C990 240, 1110 262, 1265 236 C1355 222, 1420 206, 1490 218"
+                  stroke="#9A5B13"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  opacity="0.72"
+                />
+              </svg>
 
-      {/* =========================================================
+              <div className="team-cards-row">
+                {TEAM_MEMBERS.map((member) => (
+                  <article
+                    className="team-member-item"
+                    key={member.id}
+                    style={{
+                      "--card-bg": member.bg,
+                      "--card-rotate": member.rotate,
+                      "--card-offset": member.offsetY,
+                    }}
+                  >
+                    <div className="team-card-frame">
+                      <div className="team-card-backdrop" />
+                      <div className="team-card-photo">
+                        <img src={member.image} alt={member.name} />
+                      </div>
+                    </div>
+                    <div className="team-member-meta">
+                      <h3>{member.name}</h3>
+                      <p>{member.role}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* =========================================================
           5. TRANSPARENT SEBI-CAPPED FEES
           ========================================================= */}
-      <section className="fees-section" id="fees">
-        <div className="fees-inner">
-          <div className="fees-head">
-            <p className="eyebrow mono">SEBI (Investment Advisers) Regulations</p>
-            <h2>Transparent, Statutory-Capped Fees</h2>
-            <p>
-              We charge either Fixed-Fee Mode (capped at ₹1,51,000/yr) or AUA Mode (capped at 2.5% p.a.)—never both for the same client.
-            </p>
-          </div>
+          <section className="fees-section" id="fees">
+            <div className="fees-inner">
+              <div className="fees-head">
+                <p className="eyebrow mono">SEBI (Investment Advisers) Regulations</p>
+                <h2>Transparent, Statutory-Capped Fees</h2>
+                <p>
+                  We charge either Fixed-Fee Mode (capped at ₹1,51,000/yr) or AUA Mode (capped at 2.5% p.a.)—never both for the same client.
+                </p>
+              </div>
 
-          <div className="fees-grid">
-            <article className="fee-card featured">
-              <span className="fee-tag mono">Most Popular • Fixed Fee Mode</span>
-              <h3>Flat-Fee Comprehensive Retainer</h3>
-              <p className="fee-price mono">
-                ₹45,000 + GST <small>per year • SEBI cap: ₹1,51,000/yr</small>
-              </p>
-              <ul className="fee-list">
-                <li>SEBI-compliant Risk Profiling &amp; Written IPS</li>
-                <li>Full Regular-to-Direct Portfolio Transition Plan</li>
-                <li>Quarterly Diagnostics &amp; Tax-Harvested Rebalancing</li>
-                <li>Client Portal &amp; Family Account Access</li>
-              </ul>
-            </article>
+              <div className="fees-grid">
+                <article className="fee-card featured">
+                  <span className="fee-tag mono">Most Popular • Fixed Fee Mode</span>
+                  <h3>Flat-Fee Comprehensive Retainer</h3>
+                  <p className="fee-price mono">
+                    ₹45,000 + GST <small>per year • SEBI cap: ₹1,51,000/yr</small>
+                  </p>
+                  <ul className="fee-list">
+                    <li>SEBI-compliant Risk Profiling &amp; Written IPS</li>
+                    <li>Full Regular-to-Direct Portfolio Transition Plan</li>
+                    <li>Quarterly Diagnostics &amp; Tax-Harvested Rebalancing</li>
+                    <li>Client Portal &amp; Family Account Access</li>
+                  </ul>
+                </article>
 
-            <article className="fee-card">
-              <span className="fee-tag mono">HNI / Family Office • AUA Mode</span>
-              <h3>Assets Under Advice Mandate</h3>
-              <p className="fee-price mono">
-                0.65% p.a. <small>SEBI statutory cap: 2.50% p.a.</small>
-              </p>
-              <ul className="fee-list">
-                <li>Dedicated Principal Officer &amp; Monthly Reviews</li>
-                <li>Direct Equity + Fixed-Income Yield Ladder</li>
-                <li>CA &amp; Estate Counsel Coordination</li>
-                <li>Quarterly Tax-Loss Harvesting &amp; Capital Gains Pack</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
+                <article className="fee-card">
+                  <span className="fee-tag mono">HNI / Family Office • AUA Mode</span>
+                  <h3>Assets Under Advice Mandate</h3>
+                  <p className="fee-price mono">
+                    0.65% p.a. <small>SEBI statutory cap: 2.50% p.a.</small>
+                  </p>
+                  <ul className="fee-list">
+                    <li>Dedicated Principal Officer &amp; Monthly Reviews</li>
+                    <li>Direct Equity + Fixed-Income Yield Ladder</li>
+                    <li>CA &amp; Estate Counsel Coordination</li>
+                    <li>Quarterly Tax-Loss Harvesting &amp; Capital Gains Pack</li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* =========================================================
+          5B. CONTACT FORM (Exact Split Wavy UI + Closing Sweep)
+          ========================================================= */}
+          <ContactSection />
+
+          {/* =========================================================
+          5C. SCROLL-DRIVEN FAQ DECK (After Contact Form)
+          ========================================================= */}
+          <FaqSection />
+        </>
+      )}
 
       {/* =========================================================
           STATUTORY FOOTER
@@ -743,7 +1075,7 @@ export default function App() {
       <footer className="site-footer" id="compliance">
         <div className="footer-inner">
           <div className="footer-brand">
-            <strong>Kosh Fiduciary Advisors Pvt. Ltd.</strong>
+            <strong>VintusTech Advisors Pvt. Ltd.</strong>
             <span className="mono">SEBI Reg. No.: INA000019482 • BASL ID: BASL-2184</span>
             <p>Suite 402, Maker Maxity, 4th North Avenue, Bandra Kurla Complex, Mumbai — 400051</p>
           </div>
