@@ -1,0 +1,409 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background: #06070C;
+  color: #F7F5F0;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   HERO SCROLL TRACK (Unified Frame 1 Sky + 5 Frames + Movie End)
+   ========================================================= */
+.scroll-track {
+  position: relative;
+  height: 900vh;
+  width: 100%;
+  background: #06070C;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.shared-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.warm-sunset-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(168, 78, 108, 0.35) 0%, rgba(235, 130, 95, 0.18) 60%, transparent 100%);
+  mix-blend-mode: multiply;
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.scene-1 {
+  z-index: 2;
+}
+
+.scene-2 {
+  z-index: 3;
+}
+
+.scene-3 {
+  z-index: 4;
+}
+
+.scene-4 {
+  z-index: 5;
+}
+
+.scene-5 {
+  z-index: 6;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  will-change: transform, opacity;
+  pointer-events: none;
+  user-select: none;
+}
+
+.layer-sky {
+  z-index: 1;
+}
+
+.layer-base {
+  z-index: 1;
+}
+
+.layer-mid {
+  z-index: 2;
+}
+
+.layer-fg {
+  z-index: 3;
+}
+
+/* Opening Scroll Cue */
+.scroll-cue {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: #FFFFFF;
+  pointer-events: none;
+}
+
+.scroll-cue span {
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 18px rgba(15, 20, 38, 0.14);
+}
+
+.scroll-cue svg {
+  animation: gentleBounce 2.1s ease-in-out infinite;
+}
+
+@keyframes gentleBounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+/* Open-Sky 3-Word RIA Messages (Frames 2-5) */
+.frame-sky-msg {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.9rem, 3.8vw, 3.3rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 4px 22px rgba(15, 20, 38, 0.34);
+  pointer-events: none;
+}
+
+.pos-f2 { top: 12%; left: 60%; }
+.pos-f3 { top: 7%; }
+.pos-f4 { top: 7%; }
+.pos-f5 { top: 14%; }
+
+/* =========================================================
+   CINEMATIC EVENING MOVIE TITLE CARD (After Frame 5)
+   ========================================================= */
+.cinema-end {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background: transparent;
+  opacity: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 18vh 24px 24px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cinema-glow {
+  display: none;
+}
+
+.cinema-content {
+  position: relative;
+  text-align: center;
+  max-width: 920px;
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+}
+
+.cinema-eyebrow {
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-shadow: 0 2px 14px rgba(15, 20, 38, 0.35);
+  margin-bottom: 14px;
+}
+
+.cinema-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  text-shadow: 0 4px 26px rgba(15, 20, 38, 0.32);
+  margin-bottom: 18px;
+}
+
+.cinema-rule {
+  width: 72px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #FFFFFF, transparent);
+  margin: 0 auto 14px;
+}
+
+.cinema-sub {
+  display: inline-block;
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 12px rgba(15, 20, 38, 0.3);
+}
+
+/* =========================================================
+   COMBINED STORY HERO SECTION (Below Scroll Story)
+   ========================================================= */
+.site-hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #0D121E;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      rgba(9, 13, 24, 0.88) 0%,
+      rgba(13, 18, 34, 0.72) 45%,
+      rgba(13, 18, 34, 0.25) 100%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 88px 32px;
+}
+
+.hero-copy {
+  max-width: 610px;
+}
+
+.eyebrow {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E6AD63;
+  margin-bottom: 16px;
+}
+
+.hero-copy h1 {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(2.25rem, 4.1vw, 3.45rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #F7F5F0;
+  margin-bottom: 18px;
+}
+
+.lead {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: rgba(247, 245, 240, 0.84);
+  margin-bottom: 28px;
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-copper {
+  background: #9A5B13;
+  color: #FFFFFF;
+  border: 1px solid #9A5B13;
+}
+
+.btn-copper:hover {
+  background: #B36A18;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F7F5F0;
+  border: 1px solid rgba(247, 245, 240, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric {
+  background: rgba(15, 22, 36, 0.68);
+  border: 1px solid rgba(247, 245, 240, 0.14);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric strong {
+  font-size: 20px;
+  color: #E6AD63;
+}
+
+.metric span {
+  font-size: 11.5px;
+  color: rgba(247, 245, 240, 0.72);
+}
+
+@media (max-width: 720px) {
+  .metrics-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(180deg,
+        rgba(9, 13, 24, 0.86) 0%,
+        rgba(13, 18, 34, 0.76) 65%,
+        rgba(13, 18, 34, 0.52) 100%);
+  }
+}
