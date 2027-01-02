@@ -183,8 +183,10 @@ export default function App() {
   const [testimonialProgress, setTestimonialProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [page, setPage] = useState("home");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navigateTo = (targetPage, hash) => {
+    setMobileMenuOpen(false);
     setPage(targetPage);
     if (hash) {
       setTimeout(() => {
@@ -566,9 +568,42 @@ export default function App() {
             </a>
           </nav>
 
+          <div className="header-actions">
+            <a
+              href="#contact"
+              className="btn-pill header-cta-desktop"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("home", "#contact");
+              }}
+            >
+              Book Discovery Call <span aria-hidden="true">→</span>
+            </a>
+
+            <button
+              type="button"
+              className={`mobile-menu-btn ${mobileMenuOpen ? "open" : ""}`}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((v) => !v)}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Dropdown Navigation Drawer */}
+        <div className={`mobile-nav-drawer ${mobileMenuOpen ? "open" : ""}`} aria-hidden={!mobileMenuOpen}>
+          <a href="#hero" onClick={(e) => { e.preventDefault(); navigateTo("home"); }}>Home</a>
+          <a href="#services" onClick={(e) => { e.preventDefault(); navigateTo("home", "#services"); }}>Services</a>
+          <a href="#about" onClick={(e) => { e.preventDefault(); navigateTo("home", "#about"); }}>About</a>
+          <a href="#team" onClick={(e) => { e.preventDefault(); navigateTo("home", "#team"); }}>Team</a>
+          <a href="#portal" onClick={(e) => { e.preventDefault(); navigateTo("portal"); }}>Client Portal</a>
           <a
             href="#contact"
-            className="btn-pill"
+            className="btn-pill mobile-drawer-cta"
             onClick={(e) => {
               e.preventDefault();
               navigateTo("home", "#contact");
