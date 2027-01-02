@@ -60,7 +60,7 @@ const MANDATES = [
     index: "03",
     title: "Written IPS & Plan",
     status: "Days 11–20",
-    image: "/assets/ia-nri-advisory.jpg",
+    image: "/assets/ia-step3-committee.jpg",
     summary:
       "Receive a binding Investment Policy Statement, 5–7 fund Direct core, and a tax-harvested transition schedule.",
     deliverables: ["Written IPS", "Direct Core", "Switch Schedule"],
