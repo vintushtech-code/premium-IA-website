@@ -182,12 +182,30 @@ export default function App() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [testimonialProgress, setTestimonialProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
-  const [page, setPage] = useState("home");
+  const [page, setPage] = useState(() =>
+    typeof window !== "undefined" && window.location.pathname.startsWith("/client-portal")
+      ? "portal"
+      : "home"
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navigateTo = (targetPage, hash) => {
     setMobileMenuOpen(false);
     setPage(targetPage);
+
+    if (targetPage === "portal") {
+      if (window.location.pathname !== "/client-portal") {
+        window.history.pushState({ page: "portal" }, "", "/client-portal");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const nextUrl = hash ? `/${hash}` : "/";
+    if (window.location.pathname + window.location.hash !== nextUrl) {
+      window.history.pushState({ page: "home", hash: hash || "" }, "", nextUrl);
+    }
+
     if (hash) {
       setTimeout(() => {
         const el = document.querySelector(hash);
@@ -198,6 +216,32 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
+  // Sync browser Back/Forward buttons and direct hash loads
+  useEffect(() => {
+    const onPopState = () => {
+      if (window.location.pathname.startsWith("/client-portal")) {
+        setPage("portal");
+      } else {
+        setPage("home");
+        const h = window.location.hash;
+        if (h) {
+          setTimeout(() => {
+            const el = document.querySelector(h);
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+          }, 80);
+        }
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    if (page === "home" && window.location.hash) {
+      setTimeout(() => {
+        const el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 280);
+    }
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 56);
@@ -558,7 +602,7 @@ export default function App() {
               Team
             </a>
             <a
-              href="#portal"
+              href="/client-portal"
               onClick={(e) => {
                 e.preventDefault();
                 navigateTo("portal");
@@ -600,7 +644,7 @@ export default function App() {
           <a href="#services" onClick={(e) => { e.preventDefault(); navigateTo("home", "#services"); }}>Services</a>
           <a href="#about" onClick={(e) => { e.preventDefault(); navigateTo("home", "#about"); }}>About</a>
           <a href="#team" onClick={(e) => { e.preventDefault(); navigateTo("home", "#team"); }}>Team</a>
-          <a href="#portal" onClick={(e) => { e.preventDefault(); navigateTo("portal"); }}>Client Portal</a>
+          <a href="/client-portal" onClick={(e) => { e.preventDefault(); navigateTo("portal"); }}>Client Portal</a>
           <a
             href="#contact"
             className="btn-pill mobile-drawer-cta"
@@ -1140,25 +1184,31 @@ export default function App() {
 
           <div className="footer-col">
             <h4 className="mono">Demo Navigation</h4>
-            <a href="#hero" onClick={(e) => { e.preventDefault(); navigateTo("home"); }}>Home</a>
-            <a href="#services" onClick={(e) => { e.preventDefault(); navigateTo("home", "#services"); }}>Advisory Services</a>
-            <a href="#about" onClick={(e) => { e.preventDefault(); navigateTo("home", "#about"); }}>About the Firm</a>
-            <a href="#team" onClick={(e) => { e.preventDefault(); navigateTo("home", "#team"); }}>Advisory Team</a>
-            <a href="#faq" onClick={(e) => { e.preventDefault(); navigateTo("home", "#faq"); }}>FAQ</a>
-            <a href="#portal" onClick={(e) => { e.preventDefault(); navigateTo("portal"); }}>Client Portal →</a>
+            <a href="/" onClick={(e) => { e.preventDefault(); navigateTo("home"); }}>Home</a>
+            <a href="/#services" onClick={(e) => { e.preventDefault(); navigateTo("home", "#services"); }}>Advisory Mandates</a>
+            <a href="/#about" onClick={(e) => { e.preventDefault(); navigateTo("home", "#about"); }}>About the Firm</a>
+            <a href="/#team" onClick={(e) => { e.preventDefault(); navigateTo("home", "#team"); }}>Advisory Team</a>
+            <a href="/#faq" onClick={(e) => { e.preventDefault(); navigateTo("home", "#faq"); }}>FAQ</a>
+            <a href="/client-portal" onClick={(e) => { e.preventDefault(); navigateTo("portal"); }}>Client Portal →</a>
           </div>
 
-          <div className="footer-col">
-            <h4 className="mono">Vintushtech Contact</h4>
+          <div className="footer-col footer-vintus-card">
+            <div className="footer-vintus-head">
+              <img src="/assets/vintushtech-logo.png" alt="Vintushtech" className="footer-vintus-mini-logo" />
+              <div>
+                <h4 className="mono">Vintushtech Contact</h4>
+                <span className="mono">Web &amp; Product Studio</span>
+              </div>
+            </div>
             <p className="footer-studio-copy">
               Sample Investment Adviser website designed &amp; engineered by Vintushtech.
             </p>
             <a href="https://vintushtech.com/" target="_blank" rel="noreferrer" className="btn-pill footer-cta-pill">
               Contact Vintushtech <span aria-hidden="true">↗</span>
             </a>
-            <div className="footer-vintus-sublinks">
+            <div className="footer-vintus-grid-links">
               <a href="https://vintushtech.com/" target="_blank" rel="noreferrer">vintushtech.com ↗</a>
-              <a href="https://vintushtech.com/#services" target="_blank" rel="noreferrer">Services ↗</a>
+              <a href="https://vintushtech.com/#services" target="_blank" rel="noreferrer">Web Solutions ↗</a>
               <a href="https://scores.sebi.gov.in" target="_blank" rel="noreferrer">SCORES 2.0 ↗</a>
               <a href="https://smartodr.in" target="_blank" rel="noreferrer">SMART ODR ↗</a>
             </div>
