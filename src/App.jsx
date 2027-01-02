@@ -621,10 +621,10 @@ export default function App() {
               {/* Soft bottom gradient for crisp lawn typography */}
               <div className="hero-lawn-scrim" />
 
-              {/* Floating pill CTA sitting right above the roofline */}
+              {/* Floating pill CTA centered directly on the building's entrance gate */}
               <div className="hero-cta-floating" id="heroCtaFloat">
                 <a href="#services" className="btn-pill">
-                  Commission Audit <span aria-hidden="true">→</span>
+                  Explore Mandates <span aria-hidden="true">→</span>
                 </a>
               </div>
 
@@ -632,16 +632,16 @@ export default function App() {
               <div className="hero-bottom-bar" id="heroBottomBar">
                 <div className="hero-proof">
                   <div className="proof-item">
-                    <strong>0%</strong>
-                    <span>Product Commissions or Kickbacks</span>
+                    <strong>100% Direct</strong>
+                    <span>SEBI Fee-Only Plans</span>
                   </div>
                   <div className="proof-item">
-                    <strong>₹1,51,000</strong>
-                    <span>SEBI Fixed-Fee Statutory Cap / Yr</span>
+                    <strong>₹45,000 / Yr</strong>
+                    <span>Flat Annual Retainer + GST</span>
                   </div>
                   <div className="proof-item">
-                    <strong>21 Days</strong>
-                    <span>Max SEBI Grievance SLA</span>
+                    <strong>Written IPS</strong>
+                    <span>Goal-Anchored Strategy</span>
                   </div>
                 </div>
                 <a href="#mandates" className="hero-explore mono">

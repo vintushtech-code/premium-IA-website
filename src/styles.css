@@ -285,11 +285,15 @@ body {
 /* Floating UI overlays above the building mask */
 .hero-cta-floating {
   position: absolute;
-  top: 42%;
+  top: 66%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 6;
   opacity: 0;
+}
+
+.hero-cta-floating .btn-pill {
+  box-shadow: 0 12px 32px rgba(9, 40, 41, 0.34);
 }
 
 .hero-bottom-bar {
