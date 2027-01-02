@@ -1742,7 +1742,7 @@ body {
   overflow: hidden;
   display: flex;
   align-items: stretch;
-  border-top: 1px solid var(--border);
+  border-top: none;
 }
 
 .contact-media {
