@@ -82,13 +82,13 @@ export default function AboutPage({ onNavigate }) {
               Built on <em>CFA Institute ethics</em> and SEBI fiduciary law.
             </h1>
             <p className="about-lead">
-              VintusTech Advisors Pvt. Ltd. was founded in Mumbai to give Indian investors an alternative to commission-driven product pushing. Our Investment Committee operates on documented rules, rolling-return evidence, and strict conflict-of-interest separation.
+              Vintushtech Advisors Pvt. Ltd. was founded in Mumbai to give Indian investors an alternative to commission-driven product pushing. Our Investment Committee operates on documented rules, rolling-return evidence, and strict conflict-of-interest separation.
             </p>
 
             <div className="pledge-card">
               <span className="pledge-label mono">Zero-Commission Fiduciary Pledge</span>
               <blockquote>
-                &ldquo;Neither VintusTech nor any of its directors, employees, or associates receive distribution commissions, referral fees, or soft-dollar incentives from any AMC, insurer, or brokerage.&rdquo;
+                &ldquo;Neither Vintushtech nor any of its directors, employees, or associates receive distribution commissions, referral fees, or soft-dollar incentives from any AMC, insurer, or brokerage.&rdquo;
               </blockquote>
             </div>
           </div>
@@ -96,7 +96,7 @@ export default function AboutPage({ onNavigate }) {
           <figure className="about-hero-media">
             <img
               src="/assets/hero-hq.jpg"
-              alt="VintusTech BKC headquarters boardroom"
+              alt="Vintushtech BKC headquarters boardroom"
             />
             <figcaption className="mono">
               Quarterly Investment Committee review at BKC, Mumbai

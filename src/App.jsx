@@ -160,7 +160,7 @@ const TESTIMONIALS = [
     id: "rao",
     headline: "RNOR window planned with zero tax surprises",
     quote:
-      "“Returning from Singapore felt daunting until Vintustack Demo IA sequenced our NRE, NRO, and PFIC-safe India allocations calmly.”",
+      "“Returning from Singapore felt daunting until Vintushtech Demo IA sequenced our NRE, NRO, and PFIC-safe India allocations calmly.”",
     name: "Vikramaditya Rao",
     role: "Returning NRI • Hyderabad",
     image: "/assets/mandate-nri.jpg",
@@ -510,11 +510,11 @@ export default function App() {
             }}
           >
             <img
-              src="/assets/vintustack-logo.png"
-              alt="Vintustack Demo IA"
+              src="/assets/vintushtech-logo.png"
+              alt="Vintushtech Demo IA"
               className="vt-logo-img"
             />
-            <span className="brand-name">Vintustack Demo IA</span>
+            <span className="brand-name">Vintushtech Demo IA</span>
           </a>
 
           <nav className="header-nav" aria-label="Primary">
@@ -590,7 +590,7 @@ export default function App() {
               {/* Layer 1: Full Golden-Hour Architectural Photo */}
               <img
                 src="/assets/hero-pavilion.jpg"
-                alt="Vintustack Demo IA Private Wealth Pavilion"
+                alt="Vintushtech Demo IA Private Wealth Pavilion"
                 className="hero-layer hero-bg"
                 id="heroBgImg"
               />
@@ -666,7 +666,7 @@ export default function App() {
             <div className="blueprint-seamless-wrap">
               <img
                 src="/assets/foundation-blueprint.jpg"
-                alt="Underground architectural foundation cross-section aligned directly beneath the four bronze columns of Vintustack Demo IA pavilion"
+                alt="Underground architectural foundation cross-section aligned directly beneath the four bronze columns of Vintushtech Demo IA pavilion"
                 className="blueprint-img"
                 id="blueprintImg"
               />
@@ -723,7 +723,7 @@ export default function App() {
             <div className="about-ed-inner">
               <div className="about-ed-header">
                 <div>
-                  <p className="about-ed-eyebrow mono">About Vintustack Demo IA</p>
+                  <p className="about-ed-eyebrow mono">About Vintushtech Demo IA</p>
                   <h2>
                     Built for clarity.
                     <br />
@@ -738,7 +738,7 @@ export default function App() {
               <div className="about-ed-grid">
                 <div className="about-ed-media">
                   <div className="about-ed-photo-wrap">
-                    <img src="/assets/hero-hq.jpg" alt="Vintustack Demo IA Mumbai BKC advisory office" />
+                    <img src="/assets/hero-hq.jpg" alt="Vintushtech Demo IA Mumbai BKC advisory office" />
                   </div>
                   <div className="about-ed-caption mono">
                     <span>Maker Maxity • Bandra Kurla Complex, Mumbai</span>
@@ -1076,7 +1076,7 @@ export default function App() {
       )}
 
       {/* =========================================================
-          NAVBAR-MATCHED STRUCTURED FOOTER (Demo | Vintustack Contact)
+          NAVBAR-MATCHED STRUCTURED FOOTER (Demo | Vintushtech Contact)
           ========================================================= */}
       <footer className="site-footer" id="compliance">
         <div className="footer-grid">
@@ -1089,9 +1089,9 @@ export default function App() {
                 navigateTo("home");
               }}
             >
-              <img src="/assets/vintustack-logo.png" alt="Vintustack Demo IA" className="vt-logo-img" />
+              <img src="/assets/vintushtech-logo.png" alt="Vintushtech Demo IA" className="vt-logo-img" />
               <div>
-                <strong>Vintustack Demo IA</strong>
+                <strong>Vintushtech Demo IA</strong>
                 <span className="mono">Fee-Only Advisory Sample</span>
               </div>
             </a>
@@ -1114,12 +1114,12 @@ export default function App() {
           </div>
 
           <div className="footer-col">
-            <h4 className="mono">Vintustack Contact</h4>
+            <h4 className="mono">Vintushtech Contact</h4>
             <p className="footer-studio-copy">
-              Sample Investment Adviser website designed &amp; engineered by Vintus Tech.
+              Sample Investment Adviser website designed &amp; engineered by Vintushtech.
             </p>
             <a href="https://vintushtech.com/" target="_blank" rel="noreferrer" className="btn-pill footer-cta-pill">
-              Contact Vintus Tech <span aria-hidden="true">↗</span>
+              Contact Vintushtech <span aria-hidden="true">↗</span>
             </a>
             <div className="footer-vintus-sublinks">
               <a href="https://vintushtech.com/" target="_blank" rel="noreferrer">vintushtech.com ↗</a>
@@ -1137,7 +1137,7 @@ export default function App() {
           <p className="footer-credit mono">
             Built as a sample by{" "}
             <a href="https://vintushtech.com/" target="_blank" rel="noreferrer">
-              Vintus Tech ↗
+              Vintushtech ↗
             </a>
           </p>
         </div>
