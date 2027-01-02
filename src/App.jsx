@@ -473,17 +473,18 @@ export default function App() {
         });
       }
 
-      // 5. Scroll-Triggered Horizontal Expanding Testimonials Carousel
+      // 5. Scroll-Triggered Horizontal Expanding Testimonials Carousel (slower, silkier pacing on mobile)
+      const isMobileViewport = window.matchMedia("(max-width: 768px)").matches;
       ScrollTrigger.create({
         trigger: "#testimonials",
         start: "top top",
-        end: "+=2600",
+        end: isMobileViewport ? "+=4400" : "+=2600",
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         refreshPriority: 3,
-        scrub: 0.6,
+        scrub: isMobileViewport ? 1.4 : 0.6,
         onUpdate: (self) => {
           setTestimonialProgress(self.progress);
           const idx = Math.min(

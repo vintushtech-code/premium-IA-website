@@ -4573,6 +4573,18 @@ body {
     height: 8px;
   }
 
+  .t-card {
+    transition:
+      width 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.55s ease,
+      opacity 0.55s ease;
+  }
+
+  .t-card-active-inner {
+    animation-duration: 0.68s;
+  }
+
   .t-card.far {
     display: none !important;
   }
