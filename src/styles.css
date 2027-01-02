@@ -4500,32 +4500,55 @@ body {
     gap: 20px;
   }
 
-  /* Mandates (First 30 Days): balanced preview & step cards */
+  /* Mandates (First 30 Days): sticky compact live preview keeps image & steps interactive on mobile! */
   .mandates-section {
-    padding: 68px 18px;
+    padding: 68px 18px 78px;
+  }
+
+  .mandates-layout {
+    gap: 18px;
   }
 
   .mandates-preview {
+    position: sticky !important;
+    top: 68px;
+    z-index: 12;
+    background: var(--ivory);
+    padding: 6px 0 12px;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
   }
 
   .thumb-strip {
     flex-direction: row;
     justify-content: space-between;
     order: 2;
-    gap: 8px;
+    gap: 6px;
   }
 
   .thumb-btn {
     flex: 1;
     width: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
   }
 
   .preview-stage {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    box-shadow: 0 14px 32px rgba(15, 32, 34, 0.14);
+  }
+
+  .preview-badge {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 9px 12px;
+  }
+
+  .preview-badge strong {
+    font-size: 14.5px;
   }
 
   /* Testimonials: preserve side strips so expanding horizontal animation works just like laptop! */
@@ -4645,7 +4668,7 @@ body {
     line-height: 1.28;
   }
 
-  /* Contact: keep scenic Bandra-Worli Sea Link visible as a top banner + closing sweep */
+  /* Contact: showcase Bandra-Worli Sea Link towers cleanly with soft ivory fade into form */
   .contact-section {
     min-height: auto;
     flex-direction: column;
@@ -4655,36 +4678,61 @@ body {
     display: block !important;
     position: relative;
     width: 100%;
-    height: 200px;
+    height: 256px;
     order: -1;
+    overflow: hidden;
+  }
+
+  .contact-media::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 68px;
+    background: linear-gradient(to bottom, transparent 0%, #F7F5F0 100%);
+    pointer-events: none;
+  }
+
+  .contact-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 62%;
   }
 
   .contact-left-panel {
     width: 100%;
-    padding: 40px 20px 56px;
+    padding: 20px 20px 60px;
   }
 
   .contact-wave-edge {
     display: none;
   }
 
-  /* FAQ: compact pinned deck so all content fits inside mobile viewport */
+  /* FAQ: generous bottom breathing room so pinned deck never clips on mobile */
   .faq-section {
     min-height: 100svh;
-    padding: 72px 18px 36px;
+    padding: 74px 18px 88px;
+    align-items: flex-start;
+  }
+
+  .faq-inner {
+    gap: 24px;
+    padding-bottom: 18px;
   }
 
   .faq-heading {
-    font-size: clamp(1.75rem, 7vw, 2.3rem);
-    margin-bottom: 16px;
+    font-size: clamp(1.7rem, 6.8vw, 2.25rem);
+    margin-bottom: 14px;
   }
 
   .faq-counter-row {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .faq-counter-big {
-    font-size: 34px;
+    font-size: 32px;
   }
 
   .faq-index-list {
@@ -4692,23 +4740,26 @@ body {
   }
 
   .faq-index-btn {
-    font-size: 11.5px;
+    font-size: 11px;
     padding: 6px 10px;
   }
 
   .faq-deck-stage {
-    height: 310px;
+    height: 290px;
+    margin-bottom: 24px;
   }
 
   .faq-card {
-    padding: 22px 18px 18px;
+    padding: 20px 18px 20px;
   }
 
   .faq-card h3 {
-    font-size: 17px;
+    font-size: 16.5px;
+    line-height: 1.28;
   }
 
   .faq-card p {
-    font-size: 13px;
+    font-size: 12.8px;
+    line-height: 1.5;
   }
 }
