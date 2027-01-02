@@ -587,25 +587,25 @@ export default function App() {
           ========================================================= */}
           <section className="hero-section" id="hero">
             <div className="hero-expand-frame" id="heroFrame">
-              {/* Layer 1: Full Golden-Hour Architectural Photo */}
+              {/* Layer 1: Full Golden-Hour Advisory Office Photo */}
               <img
                 src="/assets/hero-pavilion.jpg"
-                alt="Vintushtech Demo IA Private Wealth Pavilion"
+                alt="Vintushtech Demo IA Registered Advisory Office"
                 className="hero-layer hero-bg"
                 id="heroBgImg"
               />
 
-              {/* Layer 2: 3D Masked Typography ("Trust" tucks cleanly BEHIND the building's horizontal roofline!) */}
+              {/* Layer 2: 3D Masked Typography ("Investment Advisor" tucks cleanly behind the roofline) */}
               <div className="hero-title-wrap">
                 <div className="hero-kicker-row" id="heroUpperStack">
                   <span className="hero-side-note mono">SEBI Reg. INA000019482</span>
                   <p className="hero-upper-line">
-                    Independent <em>fee-only</em> wealth
+                    Fee-only <em>fiduciary</em> practice
                   </p>
                   <span className="hero-side-note mono">BASL-2184 • Zero Commission</span>
                 </div>
                 <h1 className="hero-masked-word" id="heroMaskedWord">
-                  Trust
+                  Investment Advisor
                 </h1>
               </div>
 
@@ -644,8 +644,8 @@ export default function App() {
                     <span>Max SEBI Grievance SLA</span>
                   </div>
                 </div>
-                <a href="#foundations" className="hero-explore mono">
-                  Explore 30-day plan <span aria-hidden="true">↓</span>
+                <a href="#mandates" className="hero-explore mono">
+                  First 30 days <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
@@ -666,7 +666,7 @@ export default function App() {
             <div className="blueprint-seamless-wrap">
               <img
                 src="/assets/foundation-blueprint.jpg"
-                alt="Underground architectural foundation cross-section aligned directly beneath the four bronze columns of Vintushtech Demo IA pavilion"
+                alt="Structured portfolio foundation diagram representing Vintushtech Demo IA asset allocation and written IPS framework"
                 className="blueprint-img"
                 id="blueprintImg"
               />
@@ -680,12 +680,12 @@ export default function App() {
             <div className="services-inner">
               <div className="services-header">
                 <h2>
-                  Explore our
+                  Advisory
                   <br />
-                  Advisory Services
+                  Mandates
                 </h2>
                 <p>
-                  Every engagement starts with a SEBI-compliant Risk Profile, written IPS, and Direct-Plan core—billed transparently with zero hidden commissions.
+                  Structured, goal-anchored advice—never ad-hoc tips. Every engagement starts with a SEBI-compliant Risk Profile and a written Investment Policy Statement (IPS).
                 </p>
               </div>
 
@@ -723,30 +723,30 @@ export default function App() {
             <div className="about-ed-inner">
               <div className="about-ed-header">
                 <div>
-                  <p className="about-ed-eyebrow mono">About Vintushtech Demo IA</p>
+                  <p className="about-ed-eyebrow mono">Institutional Governance</p>
                   <h2>
-                    Built for clarity.
+                    CFA Institute ethics.
                     <br />
-                    Bound by fiduciary law.
+                    SEBI fiduciary law.
                   </h2>
                 </div>
                 <p className="about-ed-lead">
-                  An independent, fee-only Investment Adviser practice structured for families who prefer transparent written strategy over commission-driven product sales.
+                  Vintushtech Demo IA was founded in Mumbai to give Indian investors an alternative to commission-driven product pushing—operating on documented rules, rolling-return evidence, and strict conflict-of-interest separation.
                 </p>
               </div>
 
               <div className="about-ed-grid">
                 <div className="about-ed-media">
                   <div className="about-ed-photo-wrap">
-                    <img src="/assets/hero-hq.jpg" alt="Vintushtech Demo IA Mumbai BKC advisory office" />
+                    <img src="/assets/hero-hq.jpg" alt="Quarterly Investment Committee review at BKC, Mumbai" />
                   </div>
                   <div className="about-ed-caption mono">
-                    <span>Maker Maxity • Bandra Kurla Complex, Mumbai</span>
-                    <span>19.0653° N</span>
+                    <span>Quarterly Investment Committee Review • BKC, Mumbai</span>
+                    <span>Fee-Only IA</span>
                   </div>
 
                   <blockquote className="about-ed-quote">
-                    &ldquo;Good financial advice should feel quiet, documented, and unmistakably aligned with your family&rsquo;s balance sheet.&rdquo;
+                    &ldquo;In Indian wealth management, the most expensive line item is rarely the fee you see on an invoice—it is the 1.15% trail commission compounding silently against you every year.&rdquo;
                   </blockquote>
 
                   <div className="about-ed-metrics">
@@ -755,8 +755,8 @@ export default function App() {
                       <span>Product Commissions</span>
                     </div>
                     <div>
-                      <strong className="mono">100%</strong>
-                      <span>Direct-Plan Core</span>
+                      <strong className="mono">₹1.51L</strong>
+                      <span>SEBI Fixed-Fee Cap / Yr</span>
                     </div>
                     <div>
                       <strong className="mono">21 Days</strong>
@@ -769,11 +769,11 @@ export default function App() {
                   <article className="about-ed-pillar">
                     <div className="about-ed-pillar-top">
                       <span className="about-ed-num mono">01</span>
-                      <span className="about-ed-tag mono">SEBI Regulated</span>
+                      <span className="about-ed-tag mono">Zero-Commission Pledge</span>
                     </div>
-                    <h3>Zero-Commission Fiduciary Duty</h3>
+                    <h3>Fiduciary Standard, Not Sales</h3>
                     <p>
-                      We recommend 100% Direct-Plan mutual funds and never accept distributor trails, insurance kickbacks, or soft-dollar referral fees from any AMC.
+                      Neither Vintushtech Demo IA nor any of its directors, employees, or associates receive distribution commissions, referral fees, or soft-dollar incentives from any AMC, insurer, or brokerage.
                     </p>
                   </article>
 
@@ -782,20 +782,20 @@ export default function App() {
                       <span className="about-ed-num mono">02</span>
                       <span className="about-ed-tag mono">Written IPS</span>
                     </div>
-                    <h3>Documented Strategy &amp; Tax Discipline</h3>
+                    <h3>Rules-Based Portfolio Discipline</h3>
                     <p>
-                      Every household receives a binding Investment Policy Statement defining asset allocation bands, rebalancing triggers, and annual ₹1.25L LTCG harvesting.
+                      Every household receives a binding Investment Policy Statement covering Direct-Plan fund selection, rebalancing thresholds, and annual ₹1.25L LTCG harvesting.
                     </p>
                   </article>
 
                   <article className="about-ed-pillar">
                     <div className="about-ed-pillar-top">
                       <span className="about-ed-num mono">03</span>
-                      <span className="about-ed-tag mono">Your Own Demat</span>
+                      <span className="about-ed-tag mono">No Custody</span>
                     </div>
-                    <h3>Direct Custody &amp; Complete Clarity</h3>
+                    <h3>Your Capital Stays in Your Name</h3>
                     <p>
-                      Your capital always remains inside your own bank, demat, and AMC folios. Our mandate is strictly advisory—never custody, lock-ins, or hidden execution.
+                      Investments remain in your own demat account, MFCentral, or AMC folios. Under SEBI IA regulations, we never hold custody of client funds or lock you into products.
                     </p>
                   </article>
 
@@ -826,7 +826,7 @@ export default function App() {
               <div className="mandates-header">
                 <div>
                   <p className="eyebrow mono">Onboarding Process</p>
-                  <h2>How we work in your first 30 days.</h2>
+                  <h2>What happens in your first 30 days.</h2>
                 </div>
                 <p>
                   Hover or select any step to preview our structured fiduciary process—from initial CAS audit to ongoing quarterly reviews.
@@ -906,11 +906,11 @@ export default function App() {
           <section className="testimonials-section" id="testimonials">
             <div className="testimonials-inner">
               <div className="testimonials-header">
-                <p className="testimonials-eyebrow mono">Client Stories</p>
+                <p className="testimonials-eyebrow mono">Documented Outcomes</p>
                 <h2>
-                  Real families. Real
+                  Recent Client Portfolio
                   <br />
-                  clarity.
+                  Transformations.
                 </h2>
               </div>
 
@@ -990,11 +990,11 @@ export default function App() {
             <div className="team-inner">
               <div className="team-header">
                 <div>
-                  <p className="team-eyebrow">Our advisory team</p>
+                  <p className="team-eyebrow">Leadership &amp; Statutory Officers</p>
                   <h2>
-                    People you can trust
+                    Principal Officer &amp;
                     <br />
-                    with your family wealth
+                    Advisory Team
                   </h2>
                 </div>
                 <a href="#contact" className="team-pill-btn">

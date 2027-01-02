@@ -146,10 +146,10 @@ export default function ContactSection() {
 
         <div className="contact-form-inner">
           <h2 className="contact-title">
-            Let&apos;s work together<span className="contact-dot">.</span>
+            Schedule a discovery call<span className="contact-dot">.</span>
           </h2>
           <p className="contact-sub">
-            Or reach us via :{" "}
+            No sales pitch — reach our Principal Officer directly at{" "}
             <a href="mailto:po@vintushtech.in">po@vintushtech.in</a>
           </p>
 
