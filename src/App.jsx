@@ -60,7 +60,7 @@ const MANDATES = [
     index: "03",
     title: "Written IPS & Plan",
     status: "Days 11–20",
-    image: "/assets/mandate-retirement.jpg",
+    image: "/assets/ia-nri-advisory.jpg",
     summary:
       "Receive a binding Investment Policy Statement, 5–7 fund Direct core, and a tax-harvested transition schedule.",
     deliverables: ["Written IPS", "Direct Core", "Switch Schedule"],
@@ -70,7 +70,7 @@ const MANDATES = [
     index: "04",
     title: "Quarterly Reviews",
     status: "Ongoing",
-    image: "/assets/ia-nri-advisory.jpg",
+    image: "/assets/mandate-retirement.jpg",
     summary:
       "Rolling fund health diagnostics, LTCG harvesting every March, and direct Principal Officer portal access.",
     deliverables: ["Fund Health", "LTCG Harvest", "Portal Access"],
@@ -83,7 +83,7 @@ const SERVICES_GRID = [
     title: "Comprehensive Plan",
     subtitle: "Core Mandate • 2–3 Weeks",
     tag: "₹45,000/yr",
-    image: "/assets/ia-consultation-family.jpg",
+    image: "/assets/mandate-planning.jpg",
     meta: ["Written IPS", "Cashflow", "HLV Audit", "Debt Plan"],
   },
   {
@@ -91,7 +91,7 @@ const SERVICES_GRID = [
     title: "Regular to Direct",
     subtitle: "Portfolio Cleanup • Ongoing",
     tag: "0% Trail",
-    image: "/assets/ia-portfolio-review.jpg",
+    image: "/assets/mandate-transition.jpg",
     meta: ["CAS Audit", "Overlap", "₹1.25L LTCG", "5–7 Core"],
   },
   {
@@ -107,7 +107,7 @@ const SERVICES_GRID = [
     title: "NRI & RNOR Desk",
     subtitle: "Cross-Border Advisory",
     tag: "Global",
-    image: "/assets/ia-nri-advisory.jpg",
+    image: "/assets/mandate-nri.jpg",
     meta: ["NRE/NRO", "FCNR", "PFIC-Safe", "FEMA"],
   },
   {
@@ -115,7 +115,7 @@ const SERVICES_GRID = [
     title: "Founders & CXOs",
     subtitle: "RSU & ESOP Liquidity",
     tag: "0.65% AUA",
-    image: "/assets/ia-about-committee.jpg",
+    image: "/assets/ia-portfolio-review.jpg",
     meta: ["RSU Trim", "Direct Core", "Tax Pack", "Portal"],
   },
   {
@@ -123,7 +123,7 @@ const SERVICES_GRID = [
     title: "Family Office",
     subtitle: "₹5Cr+ Multi-Generational",
     tag: "≤ 2.5% Cap",
-    image: "/assets/ia-nri-advisory.jpg",
+    image: "/assets/hero-hq.jpg",
     meta: ["Dedicated PO", "Yield Ladder", "Monthly", "Estate"],
   },
 ];
