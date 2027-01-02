@@ -40,7 +40,7 @@ const MANDATES = [
     index: "01",
     title: "Discovery & CAS Audit",
     status: "Days 1–3",
-    image: "/assets/mandate-planning.jpg",
+    image: "/assets/ia-consultation-family.jpg",
     summary:
       "Review CAMS/KFintech CAS, RSUs, insurance policies, and identify regular-plan commission drag across every family folio.",
     deliverables: ["CAS Scan", "RSU Review", "Commission Drag"],
@@ -50,7 +50,7 @@ const MANDATES = [
     index: "02",
     title: "Risk Profile & MITC",
     status: "Days 4–10",
-    image: "/assets/mandate-transition.jpg",
+    image: "/assets/ia-about-committee.jpg",
     summary:
       "Complete CKYC verification, SEBI-mandated Risk Profiling, and sign the transparent Advisory Agreement & MITC.",
     deliverables: ["CKYC Check", "Risk Profile", "Signed MITC"],
@@ -70,7 +70,7 @@ const MANDATES = [
     index: "04",
     title: "Quarterly Reviews",
     status: "Ongoing",
-    image: "/assets/mandate-nri.jpg",
+    image: "/assets/ia-nri-advisory.jpg",
     summary:
       "Rolling fund health diagnostics, LTCG harvesting every March, and direct Principal Officer portal access.",
     deliverables: ["Fund Health", "LTCG Harvest", "Portal Access"],
@@ -83,7 +83,7 @@ const SERVICES_GRID = [
     title: "Comprehensive Plan",
     subtitle: "Core Mandate • 2–3 Weeks",
     tag: "₹45,000/yr",
-    image: "/assets/mandate-planning.jpg",
+    image: "/assets/ia-consultation-family.jpg",
     meta: ["Written IPS", "Cashflow", "HLV Audit", "Debt Plan"],
   },
   {
@@ -91,7 +91,7 @@ const SERVICES_GRID = [
     title: "Regular to Direct",
     subtitle: "Portfolio Cleanup • Ongoing",
     tag: "0% Trail",
-    image: "/assets/mandate-transition.jpg",
+    image: "/assets/ia-about-committee.jpg",
     meta: ["CAS Audit", "Overlap", "₹1.25L LTCG", "5–7 Core"],
   },
   {
@@ -107,7 +107,7 @@ const SERVICES_GRID = [
     title: "NRI & RNOR Desk",
     subtitle: "Cross-Border Advisory",
     tag: "Global",
-    image: "/assets/mandate-nri.jpg",
+    image: "/assets/ia-nri-advisory.jpg",
     meta: ["NRE/NRO", "FCNR", "PFIC-Safe", "FEMA"],
   },
   {
@@ -115,7 +115,7 @@ const SERVICES_GRID = [
     title: "Founders & CXOs",
     subtitle: "RSU & ESOP Liquidity",
     tag: "0.65% AUA",
-    image: "/assets/hero-hq.jpg",
+    image: "/assets/ia-consultation-family.jpg",
     meta: ["RSU Trim", "Direct Core", "Tax Pack", "Portal"],
   },
   {
@@ -123,7 +123,7 @@ const SERVICES_GRID = [
     title: "Family Office",
     subtitle: "₹5Cr+ Multi-Generational",
     tag: "≤ 2.5% Cap",
-    image: "/assets/hero-pavilion.jpg",
+    image: "/assets/ia-nri-advisory.jpg",
     meta: ["Dedicated PO", "Yield Ladder", "Monthly", "Estate"],
   },
 ];
@@ -738,7 +738,7 @@ export default function App() {
               <div className="about-ed-grid">
                 <div className="about-ed-media">
                   <div className="about-ed-photo-wrap">
-                    <img src="/assets/hero-hq.jpg" alt="Quarterly Investment Committee review at BKC, Mumbai" />
+                    <img src="/assets/ia-about-committee.jpg" alt="Quarterly Investment Committee review at BKC, Mumbai" />
                   </div>
                   <div className="about-ed-caption mono">
                     <span>Quarterly Investment Committee Review • BKC, Mumbai</span>
