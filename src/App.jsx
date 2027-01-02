@@ -50,7 +50,7 @@ const MANDATES = [
     index: "02",
     title: "Risk Profile & MITC",
     status: "Days 4–10",
-    image: "/assets/ia-about-committee.jpg",
+    image: "/assets/ia-portfolio-review.jpg",
     summary:
       "Complete CKYC verification, SEBI-mandated Risk Profiling, and sign the transparent Advisory Agreement & MITC.",
     deliverables: ["CKYC Check", "Risk Profile", "Signed MITC"],
@@ -91,7 +91,7 @@ const SERVICES_GRID = [
     title: "Regular to Direct",
     subtitle: "Portfolio Cleanup • Ongoing",
     tag: "0% Trail",
-    image: "/assets/ia-about-committee.jpg",
+    image: "/assets/ia-portfolio-review.jpg",
     meta: ["CAS Audit", "Overlap", "₹1.25L LTCG", "5–7 Core"],
   },
   {
@@ -115,7 +115,7 @@ const SERVICES_GRID = [
     title: "Founders & CXOs",
     subtitle: "RSU & ESOP Liquidity",
     tag: "0.65% AUA",
-    image: "/assets/ia-consultation-family.jpg",
+    image: "/assets/ia-about-committee.jpg",
     meta: ["RSU Trim", "Direct Core", "Tax Pack", "Portal"],
   },
   {
